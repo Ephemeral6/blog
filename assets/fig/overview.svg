@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" role="img" aria-label="转换率总览：token 从左边流入，注意力像阀门控制进来多少算力，再经过想象力（选对问题）和判据（通过检验）两道闸门，变成智能；转换率等于智能除以 token。">
+<title>转换率总览：token 经过想象力和判据变成智能，注意力控制流量</title>
+<path class="s" d="M8 92H310M8 128H310"/>
+<g class="s2">
+<rect x="14" y="97" width="7" height="7"/><rect x="25" y="97" width="7" height="7"/><rect x="36" y="97" width="7" height="7"/><rect x="47" y="97" width="7" height="7"/><rect x="58" y="97" width="7" height="7"/>
+<rect x="14" y="106" width="7" height="7"/><rect x="25" y="106" width="7" height="7"/><rect x="36" y="106" width="7" height="7"/><rect x="47" y="106" width="7" height="7"/><rect x="58" y="106" width="7" height="7"/>
+<rect x="14" y="115" width="7" height="7"/><rect x="25" y="115" width="7" height="7"/><rect x="36" y="115" width="7" height="7"/><rect x="47" y="115" width="7" height="7"/><rect x="58" y="115" width="7" height="7"/>
+<rect x="118" y="101" width="7" height="7"/><rect x="129" y="101" width="7" height="7"/><rect x="140" y="101" width="7" height="7"/><rect x="151" y="101" width="7" height="7"/>
+<rect x="118" y="112" width="7" height="7"/><rect x="129" y="112" width="7" height="7"/><rect x="140" y="112" width="7" height="7"/><rect x="151" y="112" width="7" height="7"/>
+<rect x="206" y="106" width="7" height="7"/><rect x="217" y="106" width="7" height="7"/><rect x="228" y="106" width="7" height="7"/>
+</g>
+<rect class="dg" x="280" y="106" width="7" height="7"/><rect class="dg" x="291" y="106" width="7" height="7"/>
+<path class="sa fat" d="M82 92L110 128V92L82 128Z"/>
+<path class="sa" d="M96 110V70M84 70H108"/>
+<path class="sg" stroke-width="2" d="M180 84V102M180 118V136M265 84V102M265 118V136"/>
+<path class="sg" d="M310 110H326"/>
+<path class="dg" d="M326 105L334 110L326 115Z"/>
+<rect class="sg fgt" x="338" y="90" width="74" height="40"/>
+<g font-size="15" text-anchor="middle">
+<text class="ta" x="96" y="58">注意力</text>
+<text class="tg" x="180" y="58">想象力</text>
+<text class="tg" x="265" y="58">判据</text>
+<text class="t2" x="8" y="152" text-anchor="start">token</text>
+<text class="t2" x="102" y="152">调节算力</text>
+<text class="t2" x="180" y="152">选对问题</text>
+<text class="t2" x="265" y="152">通过检验</text>
+<text class="tg" x="375" y="116" font-size="16">智能</text>
+</g>
+<path class="sr" stroke-dasharray="3 4" d="M10 176H410"/>
+<text class="tg" x="210" y="204" font-size="16" text-anchor="middle">转换率 = 智能 / token</text>
+</svg>

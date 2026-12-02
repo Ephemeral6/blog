@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 428" role="img" aria-label="判据的两层与五类。上层是陈述层，人来写，决定要证明什么；下层是检查层，机器来跑，看产出是否满足陈述。下方按快慢和成本粗分五类判据，从快、便宜到慢、贵：形式判据（Lean），执行判据（测试、编译器），模型判据（模型打分），人类判据（专家审阅、复现），现实判据（实验、观测）。">
+<title>判据的两层，以及按快慢和成本粗分的五类判据</title>
+<rect class="sa fat" x="10" y="10" width="400" height="44"/>
+<rect class="sg fgt" x="10" y="64" width="400" height="44"/>
+<g font-size="15">
+<text class="ta" x="24" y="38">陈述层：人来写</text>
+<text class="t2" x="396" y="38" text-anchor="end">要证明什么</text>
+<text class="tg" x="24" y="92">检查层：机器来跑</text>
+<text class="t2" x="396" y="92" text-anchor="end">满足陈述吗</text>
+<text class="t3" x="10" y="146">五类判据，按快慢和成本粗分</text>
+<text class="t2" x="24" y="176">快、便宜</text>
+<text x="60" y="211">形式判据</text>
+<text class="t2" x="180" y="211">Lean</text>
+<text x="60" y="251">执行判据</text>
+<text class="t2" x="180" y="251">测试 / 编译器</text>
+<text x="60" y="291">模型判据</text>
+<text class="t2" x="180" y="291">模型打分</text>
+<text x="60" y="331">人类判据</text>
+<text class="t2" x="180" y="331">专家 / 复现</text>
+<text x="60" y="371">现实判据</text>
+<text class="t2" x="180" y="371">实验 / 观测</text>
+<text class="t2" x="24" y="418">慢、贵</text>
+</g>
+<path class="s" d="M40 188V392"/>
+<path class="d3" d="M35 392L40 400L45 392Z"/>
+<g class="dg">
+<circle cx="40" cy="206" r="4.5"/><circle cx="40" cy="246" r="4.5"/><circle cx="40" cy="286" r="4.5"/><circle cx="40" cy="326" r="4.5"/><circle cx="40" cy="366" r="4.5"/>
+</g>
+</svg>

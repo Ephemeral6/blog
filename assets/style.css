@@ -484,6 +484,27 @@ time, .fm, .post-meta, .ls-meta, .ctx { font-variant-numeric: tabular-nums; }
   border: 1px solid var(--rule);
   padding: 0 4px;
 }
+.fig { margin: 2em 0; }
+.fig svg { width: 100%; max-width: 520px; height: auto; margin: 0 auto; font-family: var(--font-mono); letter-spacing: 0; }
+.fig img { width: 100%; height: auto; margin: 0 auto; }
+.fig text { fill: var(--ink); }
+.fig .t2 { fill: var(--ink-2); }
+.fig .t3 { fill: var(--ink-3); }
+.fig .tg { fill: var(--green); }
+.fig .ta { fill: var(--amber); }
+.fig svg { stroke-width: 1.2; }
+.fig .s, .fig .s2, .fig .sr, .fig .sg, .fig .sa { fill: none; }
+.fig .s { stroke: var(--ink-3); }
+.fig .s2 { stroke: var(--ink-2); }
+.fig .sr { stroke: var(--rule); }
+.fig .sg { stroke: var(--green); }
+.fig .sa { stroke: var(--amber); }
+.fig .fb2 { fill: var(--bg-2); }
+.fig .fgt { fill: var(--green-tint); }
+.fig .fat { fill: var(--amber-tint); }
+.fig .dg { fill: var(--green); }
+.fig .da { fill: var(--amber); }
+.fig .d3 { fill: var(--ink-3); }
 .fn-ref { font-family: var(--font-mono); font-size: 0.72em; line-height: 0; margin: 0 1px; }
 .fn-ref a { color: var(--green); text-decoration: none; }
 .footnotes {

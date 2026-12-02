@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" aria-label="注意力曲线：五步工作流里注意力的高低。开工前高，派活中，运行中低，这一段可以外包给 agent 盯过程；合进来前高，复盘中。开工前和合进来前的方向性决定留给人。">
+<title>五步工作流里的注意力分配</title>
+<path class="fgt" d="M50 200V70H122V120H194V170H266V70H338V120H410V200Z"/>
+<rect class="sa fat" stroke-dasharray="4 3" x="194" y="44" width="72" height="156"/>
+<path class="sr" stroke-dasharray="2 4" d="M46 70H410M46 120H410M46 170H410"/>
+<path class="s" d="M46 200H410"/>
+<path class="sg" stroke-width="2" d="M50 70H122V120H194V170H266V70H338V120H410"/>
+<path class="da" d="M86 62L94 70L86 78L78 70ZM302 62L310 70L302 78L294 70ZM218 16L224 22L218 28L212 22Z"/>
+<g font-size="15">
+<text class="t3" x="10" y="27">注意力</text>
+<text class="ta" x="230" y="27">方向性的决定：留给人</text>
+<g class="t3" text-anchor="end">
+<text x="38" y="75">高</text>
+<text x="38" y="125">中</text>
+<text x="38" y="175">低</text>
+</g>
+<g text-anchor="middle">
+<text class="ta" x="230" y="96">可外包：</text>
+<text class="ta" x="230" y="118">盯过程</text>
+<text x="86" y="226">开工前</text>
+<text x="158" y="226">派活</text>
+<text x="230" y="226">运行中</text>
+<text x="302" y="226">合进来前</text>
+<text x="374" y="226">复盘</text>
+</g>
+</g>
+</svg>

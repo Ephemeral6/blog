@@ -18,6 +18,8 @@ WORD_RE = re.compile(r"[A-Za-z0-9]+(?:['’.-][A-Za-z0-9]+)*")
 FN_DEF_RE = re.compile(r"^\[\^([A-Za-z0-9_-]+)\]:\s*(.*)$")
 FN_REF_RE = re.compile(r"\[\^([A-Za-z0-9_-]+)\]")
 HIDDEN_RE = re.compile(r'<span[^>]*aria-hidden="true"[^>]*>.*?</span>', re.S)
+FIGURE_RE = re.compile(r"<figure\b.*?</figure>", re.S)
+IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
 CJK_PER_MIN = 450
 WORDS_PER_MIN = 220
 
@@ -27,7 +29,7 @@ def load_config():
 
 
 def plain_text(fragment):
-    return html.unescape(re.sub(r"<[^>]+>", "", HIDDEN_RE.sub("", fragment)))
+    return html.unescape(re.sub(r"<[^>]+>", "", HIDDEN_RE.sub("", FIGURE_RE.sub("", fragment))))
 
 
 def char_count(fragment):
@@ -112,6 +114,18 @@ def with_count(tag, attrs, inner):
     return f"<{tag}{attrs} data-c=\"{count}\">{inner}</{tag}>"
 
 
+def figure(alt, src):
+    target = (ROOT / src).resolve()
+    if src.startswith("/") or not target.is_relative_to(ROOT) or not target.is_file():
+        raise ValueError(f"image not found under site root: {src!r}")
+    if target.suffix.lower() == ".svg":
+        svg = target.read_text(encoding="utf-8").strip()
+        if not svg.startswith("<svg"):
+            raise ValueError(f"svg must start with <svg: {src!r}")
+        return f'<figure class="fig">\n{svg}\n</figure>'
+    return f'<figure class="fig"><img src="../{html.escape(src)}" alt="{html.escape(alt)}" loading="lazy"></figure>'
+
+
 def quote_line(line, notes):
     text = line[1:].strip()
     if CJK_ANY_RE.search(text):
@@ -147,6 +161,9 @@ def markdown_to_html(src):
             parts.append(with_count("h2", f' id="{sid}"', inline(heading)))
         elif first.startswith("### ") and len(lines) == 1:
             parts.append(with_count("h3", "", inline(first[4:].strip())))
+        elif len(lines) == 1 and IMAGE_RE.fullmatch(first.strip()):
+            m = IMAGE_RE.fullmatch(first.strip())
+            parts.append(figure(m.group(1), m.group(2)))
         elif all(line.startswith(">") for line in lines):
             rendered = [quote_line(line, notes) for line in lines]
             kinds = {("en" if 'class="q-en"' in r else "zh") for r in rendered}
@@ -435,7 +452,8 @@ def main():
         write(BLOG_DIR / f"{post['slug']}.html", render_post(cfg, post))
         print(f"  {post['slug']}: {fmt(post['chars'])} chars, ~{post['minutes']} min, {len(post['toc'])} sections{', draft' if post['draft'] else ''}")
     for post in published:
-        write(BLOG_DIR / f"{post['slug']}.md", post["source"].read_text(encoding="utf-8").replace("\r\n", "\n"))
+        source = post["source"].read_text(encoding="utf-8").replace("\r\n", "\n")
+        write(BLOG_DIR / f"{post['slug']}.md", re.sub(r"^(!\[[^\]]*\]\()(?![a-z]+:|/)", r"\1../", source, flags=re.M))
     write(ROOT / "blog.html", render_blog_index(cfg, posts))
     write(ROOT / "index.html", render_home(cfg, posts))
     write(ROOT / "posts.json", render_posts_json(cfg, published))
