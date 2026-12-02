@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning Tokens into Intelligence · 潘冠成</title>
+<meta name="description" content="潘冠成（Guancheng Pan）的个人主页与博客：AI Agent 与 AI for Science。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="潘冠成">
+<meta property="og:title" content="Turning Tokens into Intelligence · 潘冠成">
+<meta property="og:description" content="潘冠成（Guancheng Pan）的个人主页与博客：AI Agent 与 AI for Science。">
+<meta property="og:url" content="https://ephemeral6.github.io/blog/blog/turning-tokens-into-intelligence.html">
+<link rel="canonical" href="https://ephemeral6.github.io/blog/blog/turning-tokens-into-intelligence.html">
+<meta name="theme-color" content="#F5F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0D0A" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="llms.txt">
+<link rel="alternate" type="application/json" href="../posts.json" title="posts.json">
+<link rel="alternate" type="text/markdown" href="turning-tokens-into-intelligence.md" title="Markdown 原文">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-path" aria-hidden="true">~/</span>潘冠成</a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../index.html">首页</a>
+      <a href="../blog.html" class="active" aria-current="page">博客</a>
+      <button class="theme-toggle" type="button" aria-label="切换深浅色" title="切换深浅色">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="ar-page">
+<header class="ar-head" id="main" tabindex="-1">
+  <nav class="ar-crumb" aria-label="路径"><a href="../index.html">~</a><span aria-hidden="true">/</span><a href="../blog.html">blog</a><span aria-hidden="true">/</span><span class="crumb-file">turning-tokens-into-intelligence.md</span></nav>
+  <h1>Turning Tokens into Intelligence</h1>
+  <dl class="fm">
+    <div><dt>date</dt><dd><time datetime="2026-12-02">2026-12-02</time></dd></div>
+    <div><dt>chars</dt><dd>6,259 字符</dd></div>
+    <div><dt>read</dt><dd>约 12 分钟</dd></div>
+    <div><dt>lang</dt><dd>zh</dd></div>
+    <div><dt>status</dt><dd><span class="st">v1</span></dd></div>
+    <div><dt>src</dt><dd><a href="turning-tokens-into-intelligence.md">turning-tokens-into-intelligence.md</a></dd></div>
+  </dl>
+  
+</header>
+<aside class="ar-toc" aria-label="目录">
+  <p class="toc-head"><span aria-hidden="true">$ </span>tree --sections</p>
+  <ol>
+    <li><a href="#s1"><span class="tree" aria-hidden="true">├─</span><span class="toc-t">野心不该再按能力定价</span></a></li>
+    <li><a href="#s2"><span class="tree" aria-hidden="true">├─</span><span class="toc-t">人是 AI 的 harness</span></a></li>
+    <li><a href="#s3"><span class="tree" aria-hidden="true">├─</span><span class="toc-t">想象力：选一个刚好落进边界的大问题</span></a></li>
+    <li><a href="#s4"><span class="tree" aria-hidden="true">├─</span><span class="toc-t">判据：只有能被验证的 token 才算智能</span></a></li>
+    <li><a href="#s5"><span class="tree" aria-hidden="true">├─</span><span class="toc-t">注意力：算力可以买，注意力买不到</span></a></li>
+    <li><a href="#s6"><span class="tree" aria-hidden="true">├─</span><span class="toc-t">原则</span></a></li>
+    <li><a href="#s7"><span class="tree" aria-hidden="true">└─</span><span class="toc-t">结语</span></a></li>
+  </ol>
+</aside>
+<article class="ar-main article" data-chars="6259">
+<p data-c="53">2026 年 11 月 21 日，Lean FRO 和 Mathlib Initiative 发了一份联合声明，核心就一句话：</p>
+<blockquote class="bilingual" data-c="102"><p class="q-en" lang="en">We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct.</p>
+<p class="q-en" lang="en"></p>
+<p class="q-zh">我们在此确认，黎曼猜想的陈述和证明都是正确的。</p></blockquote>
+<p data-c="141">被确认的是一份大约 1700 万行的 Lean 代码，分在 175,187 个文件里，覆盖黎曼猜想本身，也覆盖 Dirichlet L 函数的广义黎曼猜想。前一天，数学家 Levent Alpöge 把它传到了自己的个人网站上，附了一份四页的说明。几十个人在自己的机器上编译通过，多个独立的内核都接受了它。</p>
+<p data-c="74">到现在，这份证明还没有一个人类能完整读懂的版本。后来有人和 Claude 一起把它压到了七万多行，但人能读的论证还是草稿，关键步骤仍然靠形式化证明撑着。</p>
+<p data-c="80">Alpöge 不是普通人。他从学生时代就在为这个问题攒工具，这几个月熬了很多夜。但他在说明里写得很坦白，证明最依赖的那块数学，高阶群上的自守形式，他自己并不擅长：</p>
+<blockquote class="bilingual" data-c="84"><p class="q-en" lang="en">I personally have little mastery of automorphic forms on higher rank groups.</p>
+<p class="q-en" lang="en"></p>
+<p class="q-zh">我本人对高阶群上的自守形式掌握得很少。</p></blockquote>
+<p data-c="28">他做的事情是把问题引到对的位置，剩下的交给 Claude：</p>
+<blockquote class="bilingual" data-c="125"><p class="q-en" lang="en">I guided us to the right situation analogous to that toy setting, and then Claude began to leave me in awe.</p>
+<p class="q-en" lang="en"></p>
+<p class="q-zh">我把我们引到了和那个玩具模型相类似的正确情形，然后 Claude 开始让我惊叹。</p></blockquote>
+<p data-c="17">从十月初到 11 月 16 日，大约六周。</p>
+<p data-c="120">我觉得这件事最值得想清楚的地方在这里：一个世界上最顶尖的数学家，在离自己专长只差一步的地方，也已经需要靠 token 走完最后一段。token 在这里变成了智能，这里的智能指的是解决以前解决不了的问题。而且这个转换发生在一个没有人逐行读过的地方。</p>
+<h2 id="s1" data-c="10"><span class="h-mark" aria-hidden="true">## </span>野心不该再按能力定价</h2>
+<p data-c="91">过去一个人能碰多大的问题，基本由他的能力决定。想证一个数论猜想，先读十年数论；想做 AI 研究，先把数据结构、算法、机器学习学一遍。能力是通往问题的唯一入口，所以野心按能力定价是理性的。</p>
+<p data-c="72">这条规则成立的前提是，从问题走到答案的每一步，都得由你自己的脑子来完成。这个前提正在一级一级地失效。最近两年发生的事，可以排成一个很清楚的阶梯。</p>
+<p data-c="165"><strong>第一级是 vibe coding。</strong> 2025 年 2 月 Karpathy 发了一条帖子，说有一种新的写代码方式，你完全顺着感觉走，忘掉代码本身的存在（forget that the code even exists）。人不再读代码，只看它跑起来对不对。判据是程序的运行结果和测试。当时他说这只适合周末随手写的小项目。一年多以后，这已经是很多工程师的日常。</p>
+<p data-c="107"><strong>第二级是 vibe math。</strong> 人不再读证明。Alpöge 的 1700 万行没人逐行读过，判据是 Lean 的内核。今年还有一个 23 岁、没受过高等数学训练的年轻人，用 GPT 解出了一个悬了几十年的 Erdős 问题，事后由数学家核验。</p>
+<p data-c="70"><strong>第三级是 vibe research。</strong> 人连思路都不再完全跟着，只在每个阶段的入口和出口做判断：方向对不对，结果值不值得要。判据变成了同行和复现。</p>
+<p data-c="98"><strong>第四级是 vibe science。</strong> 2026 年 9 月，Anthropic 发了一个酶的发现。大约 950 个 agent 用了 2.1 亿 token，跑了 21 小时，提出候选，人在实验室里把它做出来。他们自己的描述是：</p>
+<blockquote class="bilingual" data-c="82"><p class="q-en" lang="en">Our involvement was limited to the initial prompt and the lab work.</p>
+<p class="q-en" lang="en"></p>
+<p class="q-zh">我们参与的部分，只有最开始的提示词和实验室里的实验。</p></blockquote>
+<p data-c="37">Amodei 的说法更克制一点，这个发现主要由 Claude 完成，但不完全是。</p>
+<p data-c="137">把这四级放在一起看，规律很明显。每往上走一级，人就从做事里多退出一层：先是不写代码，然后不读证明，然后不跟思路，最后只剩动手做实验和确认结果。同时判据离物理世界越来越近，也越来越贵。测试几秒钟就能跑完，Lean 一夜可以检查完，同行复现要几个月，湿实验要真金白银和真实的时间。</p>
+<p data-c="78">还有一个规律：在每一级上，人的能力都在被最强的 agent 甩开，而且差距在拉大。Alpöge 的惊叹是认真的，在最难的那一步上，人已经越来越难当最好的解题者了。</p>
+<p data-c="91">所以野心不该再按能力定价。旧的顺序是，先盘点自己会什么，再挑一个配得上自己的问题。新的顺序反过来：先看哪些问题现在突然能解了，再想自己怎么接上去。能力这道门槛消失了，野心应该往上调。</p>
+<p data-c="45">Sam Altman 在 2025 年初的 Three Observations 里有一句话，我很认同：</p>
+<blockquote class="bilingual" data-c="156"><p class="q-en" lang="en">AGI will be the biggest lever ever on human willfulness, and enable individual people to have more impact than ever before, not less.</p>
+<p class="q-en" lang="en"></p>
+<p class="q-zh">AGI 会成为人类意志有史以来最大的杠杆，让个人产生比以往任何时候都更大的影响，而不是更小。</p></blockquote>
+<p data-c="125">这里要分两种人说。手里资源足够的人，token 基本可以当成无限的，要想的是怎么用最少的注意力，调度无限的算力去做有野心的事。资源不够的人，要想的是怎么用自己手里有的算力，去做自己够得着的范围里最重要的问题。两种人的约束不一样，但都应该比原来想得更大。</p>
+<h2 id="s2" data-c="12"><span class="h-mark" aria-hidden="true">## </span>人是 AI 的 harness</h2>
+<p data-c="69">我这段时间跟很多做 AI for Science 的人聊，发现大家嘴上说的是同一件事，背后的方法学其实完全不一样。其中有两种做法最容易被混为一谈。</p>
+<p data-c="82">一种是 harness base。给 agent 搭一套工具、技能、工作流，让它能调用各种计算工具，帮人把手上的科研流程跑得更快。核心是把 AI 当工具，主体是人，上限也是人。</p>
+<p data-c="104">另一种是 agent base。让 agent 用它的推理和搜索能力，去找人类理解范围之外的实验条件和现象，再把人接上去，当作验证这个发现对不对的 harness。核心是把人当成 harness，主体是 AI，上限是判据。</p>
+<p data-c="66">vibe 阶梯走到最后，就是从前一种走到了后一种。Anthropic 那个酶的发现就是 agent base：AI 负责想，人负责动手和确认。</p>
+<p data-c="124">我的判断是，token 变成智能，主要发生在第二种模式里。如果每个 token 都要人读懂才算数，智能的上限就是人的阅读速度。把人放到 harness 的位置上，这个上限就被拿掉了，token 可以在人看不到的地方大量生成、互相检查，人只在最后那一端确认结果。</p>
+<p data-c="82">harness 也有好坏之分。一个好的 harness 要提供三样东西：往哪个方向走，也就是想象力；什么算对，也就是判据；把有限的注意力放在哪，也就是注意力。下面分开讲。</p>
+<h2 id="s3" data-c="17"><span class="h-mark" aria-hidden="true">## </span>想象力：选一个刚好落进边界的大问题</h2>
+<p data-c="49">这里的想象力包含两个判断。一个是这个问题够不够重要，一个是它是不是刚好落在当前模型能力的边界之内。</p>
+<p data-c="40">第一个判断是传统意义上的品味。第二个判断是新的，而且大部分人严重低估了它的难度。</p>
+<p data-c="131">模型的能力边界不是一条平滑的线。它在一些地方远超人类专家，在另一些地方连本科生都不如，每次模型更新，这条线还会移动。上一代做不到的事，这一代可能已经做到了；你半年前形成的判断，今天可能已经过时。所以 AI 能不能解决这个问题，没有一劳永逸的答案，只能不停地重新校准。</p>
+<p data-c="80">校准的办法只有高频使用，把它当成干活的主要方式。每天把任务推到稍微超出模型当前能力的地方，看它在哪成功、在哪失败，失败是因为你给的上下文不够，还是它确实做不到。</p>
+<p data-c="48">最近有一篇讲怎么造 benchmark 的文章，《大bench时代生存指南》，里面有一句话说得很准：</p>
+<blockquote class="mono-zh" data-c="41"><p class="q-zh">如果模型在某些问题上的表现与人类专家的预期还有gap，那么就有造bench的空间。</p></blockquote>
+<p data-c="116">这篇文章还说，领域 knowhow 和对模型智能水平的认知，才是真正宝贵的东西。造 benchmark 的人记录 gap，是为了让下一代模型变强；用 agent 做研究的人记录 gap，是为了知道哪些问题这一代模型已经能解决。两边靠的是同一种感知。</p>
+<p data-c="125">这种感知慢慢会沉淀成直觉，有点像棋手的棋感。棋手不用每一步都把变化算完，他知道哪些局面值得算。天天跟模型一起干活的人也一样，看到一个问题，大概就知道它会卡在哪一步，卡住的地方能不能拆开、能不能绕过去、能不能被验证。这种直觉来自几千次协作，可以练出来。</p>
+<p data-c="145">有了这种直觉，想象力就有了落点。你会开始问，这个问题最难的那一步，是不是刚好落在模型这个月已经能跨过去的地方。再进一步，你会开始问这个问题在 vibe 阶梯的哪一级：如果它的判据像测试一样便宜，现在就可以把整个过程交出去；如果它的判据像湿实验一样贵，你得想清楚自己能不能当好那个 harness。</p>
+<p data-c="77">大部分人的想象力太小。他们用最强的模型做最安全的事，改邮件，写周报，补测试。模型的能力边界已经推到了开放问题的门口，他们的问题还停在自己能力范围的正中间。</p>
+<h2 id="s4" data-c="19"><span class="h-mark" aria-hidden="true">## </span>判据：只有能被验证的 token 才算智能</h2>
+<p data-c="32">Jason Wei 写过一条他叫 Verifier's rule 的规律：</p>
+<blockquote class="bilingual" data-c="87"><p class="q-en" lang="en">All tasks that are possible to solve and easy to verify will be solved by AI.</p>
+<p class="q-en" lang="en"></p>
+<p class="q-zh">所有可以被解决、又容易验证的任务，都会被 AI 解决。</p></blockquote>
+<p data-c="67">我从里面读出来的是另一层意思：一个任务能不能交给 token，关键看它好不好验证。验证不了的答案，就算碰巧是对的，你也没法放心地拿来用。</p>
+<p data-c="97">所以 token 变成智能，中间一定要经过一个判据。判据回答一件事，这个产出到底对不对。它可以是一套测试，一个编译器，一台望远镜的新观测，一个能判断对错的专家，或者像 Lean 这样的形式化证明检查器。</p>
+<p data-c="96">Lean 是判据的极端形式。它不管证明是谁写的，不管写证明的人懂不懂这个领域，也不管证明有多长。Alpöge 能在自己不擅长的分支里工作，原因就在这里，判断推理对不对这件事，交给了 Lean 的内核。</p>
+<p data-c="131">但这里有一个很容易被忽略的细节。Lean 的内核只能检查证明有没有推出某个陈述，至于这个陈述是不是黎曼猜想，要靠 Mathlib 社区多年前写好的定义来保证。那份联合声明专门花了一条依据来核对这件事。也就是说，Alpöge 用的判据是别人早就造好的，他接上了一个现成的。</p>
+<p data-c="111">大部分问题没有这么好的判据，得自己造。验证这件事可以交给机器，设计验证得由人来做。把一个模糊的目标改写成能被检查的形式，你得知道这个问题真正关心的是什么，哪些性质能形式化，哪些不能。我觉得这是整条链路里最依赖判断力的一步。</p>
+<p data-c="147">放回 vibe 阶梯上看，越往上走，判据越难造。代码有测试，数学有 Lean，到了 research 就只剩同行和复现，到了 science 就得回到实验室。没有判据的 vibe 很危险，它和妄想之间只隔着一个检查。同样是让 AI 一路推下去，有判据的人得到黎曼猜想，没判据的人得到的可能只是一个自己深信不疑的错误。</p>
+<p data-c="127">所以一个人能把多少 token 变成智能，很大程度上取决于他能把可验证的范围扩到多大。同一个问题，有判据的人可以放 agent 跑一整夜，第二天早上拿到能直接用的结论；没判据的人只能几分钟看一次，凭感觉判断它是不是在胡说。前者花的是 token，后者花的是注意力。</p>
+<h2 id="s5" data-c="16"><span class="h-mark" aria-hidden="true">## </span>注意力：算力可以买，注意力买不到</h2>
+<p data-c="34">Herbert Simon 在 1971 年写过一段话，放到今天几乎不用改：</p>
+<blockquote class="bilingual" data-c="170"><p class="q-en" lang="en">What information consumes is rather obvious: it consumes the attention of its recipients. Hence a wealth of information creates a poverty of attention.</p>
+<p class="q-en" lang="en"></p>
+<p class="q-zh">信息消耗什么是很明显的：它消耗接收者的注意力。所以信息的丰富，造成了注意力的贫乏。</p></blockquote>
+<p data-c="103">把信息换成 token，就是现在的处境。token 越来越便宜，人的注意力不会变多。一个人每天能做出高质量判断的时间也就几个小时，这个数不会因为模型变强而增长。对资源够的人来说，算力已经不是约束了，注意力才是。</p>
+<p data-c="20">我用一个比值来描述这件事，叫注意力杠杆：</p>
+<blockquote class="mono-zh" data-c="27"><p class="q-zh">注意力杠杆 = 通过判据的 agent 工作量 / 你投入的注意力</p></blockquote>
+<p data-c="32">分子要算通过判据的部分，因为没通过判据的工作量，再多也只是噪音。</p>
+<p data-c="95">大部分人的注意力杠杆接近 1。他们盯着 agent 一行一行地写，每一步都要确认，agent 一停下来就等他们回复。这时候 agent 只是一个更快的键盘，人的注意力和 agent 的工作量一比一绑在一起。</p>
+<p data-c="124">这个想法其实不新。Andy Grove 在《High Output Management》里讲过，管理者的产出是他所带团队的产出，所以管理者真正该算的，是自己每一小时的时间能撬动多少团队产出。调度 agent 的人就是一个管理者，只是他的团队是一群 agent。</p>
+<p data-c="138">把杠杆往上提，靠的是看得准。我自己的注意力，大部分花在方向决策上。这和我观察到的很多重度用户是一致的，他们的注意力集中在两个时间点：agent 开工之前，和结果合进来之前。开工之前定计划、写清楚什么算成功；合进来之前审结果、决定留不留。中间跑的过程尽量不碰，只在跑偏的时候打断。</p>
+<p data-c="95">什么时候该打断，我的经验是看几种信号：判据长时间不过、没有进展；它开始堆补丁，越改越复杂但效果没变；它在做方向性的选择，比如改目标、换方法、删测试。但说实话，这件事主要靠经验，很难写成规则。</p>
+<p data-c="47">要让 agent 在你不看的时候继续干活，得把原来存在你脑子里的东西，搬到 agent 能读到的地方。</p>
+<p data-c="90"><strong>先写清楚什么算成功。</strong> 判据在开工前就存在，agent 就能自己判断有没有做完，不用你一步步确认。判据越完整，它能独立工作的时间越长。判据和注意力其实是一件事的两面，前者越硬，后者越省。</p>
+<p data-c="101"><strong>进度写在文件里。</strong> 长任务会跨很多个会话，模型不会像人一样从经验里积累。一份一直在更新的进度文件，一张写清楚每项过没过的任务清单，加上版本控制，可以让一个新会话几分钟内接上前一个的工作，不用你重新解释一遍。</p>
+<p data-c="102"><strong>能独立验证的就并行。</strong> 一个任务如果能拆成几个互不依赖、各有判据的子任务，那一个 agent 和十个 agent 花掉的注意力差不多。反过来，如果子任务之间藏着大量共享的决定，拆开反而会互相打架，这时候就该单线推进。</p>
+<p data-c="73"><strong>让 agent 审 agent。</strong> 一个新开的、没有前面上下文的 agent，更容易发现前一个 agent 的错。第一遍检查交给它们，你只看它们发现的问题和分歧。</p>
+<p data-c="105">这些做法最终决定的是你能扛多大的问题。杠杆接近 1 的人，同时只能推进一件事，规模被他每天的注意力卡死。杠杆很高的人，可以把同样的注意力铺到一个大得多的问题上。想象力决定你选什么问题，注意力决定你选的问题能有多大。</p>
+<p data-c="101">最后要说一句实话，在最前沿的地方，这个 harness 依然很贵。Alpöge 为了这六周熬了很多夜，他投入的注意力一点都不少。杠杆变高之后，人的注意力反而成了整个系统里最贵的那一份资源，所以更要花在刀刃上。</p>
+<h2 id="s6" data-c="2"><span class="h-mark" aria-hidden="true">## </span>原则</h2>
+<ol data-c="125">
+<li>按问题定野心，别按能力定野心。</li>
+<li>用高频协作校准你对模型能力边界的判断，每次模型更新都重新校准一遍。</li>
+<li>先把问题改写成能被验证的形式，再开始花 token。</li>
+<li>把注意力留给方向决策，开工之前和结果合进来之前。</li>
+<li>把记忆和判据写进文件，让 agent 在你不在的时候接着干。</li>
+</ol>
+<h2 id="s7" data-c="2"><span class="h-mark" aria-hidden="true">## </span>结语</h2>
+<p data-c="87">回到开头那份声明。1700 万行，没有一个人从头读到尾，但它被确认是对的。人在这里做的事情只有三件：把问题引到对的位置，接上一个判据，以及在关键的几个夜晚，把注意力全部押上去。</p>
+<p data-c="43">不管手里的算力是多是少，每个人面对的其实是同一个决定：把自己有限的东西押在哪个问题上。</p>
+<p data-c="17">Token 买得到解答，买不到问题。</p>
+</article>
+<footer class="ar-end"><span class="eof" aria-hidden="true">EOF</span><a href="../blog.html"><span aria-hidden="true">$ </span>cd ../blog</a></footer>
+</div>
+</main>
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-who">潘冠成 <span lang="en">Guancheng Pan</span></div>
+    <div class="foot-links">
+      <a href="https://github.com/ephemeral6" target="_blank" rel="noopener">github</a>
+      <a href="mailto:3250101086@zju.edu.cn">email</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../posts.json">posts.json</a>
+    </div>
+    <div class="foot-meta"><span>build 2026-12-02</span><span>python tools/build.py</span><span>stdlib only</span><span>© 2026</span></div>
+  </div>
+</footer>
+<div class="ctx" hidden aria-hidden="true" title="阅读进度：已读字符数 / 全文字符数（按字符计，不是 token）"><span class="ctx-k">ctx</span> <span class="ctx-n">0</span> / 6,259 <span class="ctx-u">字符</span></div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

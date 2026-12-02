@@ -6,7 +6,7 @@
 
 ## Posts
 
-- 暂无已发布的文章。
+- [Turning Tokens into Intelligence](https://ephemeral6.github.io/blog/blog/turning-tokens-into-intelligence.md): 2026-12-02, zh, 6,259 字符, 约 12 分钟
 
 ## Optional
 

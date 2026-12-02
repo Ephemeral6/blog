@@ -4,5 +4,17 @@
   "author_en": "Guancheng Pan",
   "generated": "2026-12-02",
   "chars_note": "chars = non-whitespace characters of the rendered post body, not tokens",
-  "posts": []
+  "posts": [
+    {
+      "slug": "turning-tokens-into-intelligence",
+      "title": "Turning Tokens into Intelligence",
+      "date": "2026-12-02",
+      "lang": "zh",
+      "chars": 6259,
+      "reading_minutes": 12,
+      "path": "blog/turning-tokens-into-intelligence.html",
+      "url": "https://ephemeral6.github.io/blog/blog/turning-tokens-into-intelligence.html",
+      "markdown": "https://ephemeral6.github.io/blog/blog/turning-tokens-into-intelligence.md"
+    }
+  ]
 }
