@@ -144,9 +144,9 @@ def markdown_to_html(src):
             sid = f"s{len(toc) + 1}"
             heading = first[3:].strip()
             toc.append((sid, heading))
-            parts.append(with_count("h2", f' id="{sid}"', '<span class="h-mark" aria-hidden="true">## </span>' + inline(heading)))
+            parts.append(with_count("h2", f' id="{sid}"', inline(heading)))
         elif first.startswith("### ") and len(lines) == 1:
-            parts.append(with_count("h3", "", '<span class="h-mark" aria-hidden="true">### </span>' + inline(first[4:].strip())))
+            parts.append(with_count("h3", "", inline(first[4:].strip())))
         elif all(line.startswith(">") for line in lines):
             rendered = [quote_line(line, notes) for line in lines]
             kinds = {("en" if 'class="q-en"' in r else "zh") for r in rendered}

@@ -443,7 +443,6 @@ time, .fm, .post-meta, .ls-meta, .ctx { font-variant-numeric: tabular-nums; }
   letter-spacing: 0.02em;
 }
 .article h3 { font-size: 18px; font-weight: 700; line-height: 1.4; margin: 1.8em 0 0.6em; }
-.h-mark { font-family: var(--font-mono); font-weight: 400; color: var(--green); }
 .article strong { font-weight: 700; }
 .article blockquote {
   margin: 1.4em 0;
