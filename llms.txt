@@ -6,7 +6,7 @@
 
 ## Posts
 
-- [Turning Tokens into Intelligence](https://ephemeral6.github.io/blog/blog/turning-tokens-into-intelligence.md): 2026-12-02, zh, 9,239 字符, 约 18 分钟
+- [Turning Tokens into Intelligence](https://ephemeral6.github.io/blog/blog/turning-tokens-into-intelligence.md): 2026-12-02, zh, 9,196 字符, 约 18 分钟
 
 ## Optional
 
