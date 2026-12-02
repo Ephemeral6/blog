@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning Tokens into Intelligence · 潘冠成</title>
+<meta name="description" content="潘冠成（Guancheng Pan）的个人主页与博客：AI Agent 与 AI for Science。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="潘冠成">
+<meta property="og:title" content="Turning Tokens into Intelligence · 潘冠成">
+<meta property="og:description" content="潘冠成（Guancheng Pan）的个人主页与博客：AI Agent 与 AI for Science。">
+<meta property="og:url" content="https://ephemeral6.github.io/blog/blog/turning-tokens-into-intelligence-en.html">
+<link rel="canonical" href="https://ephemeral6.github.io/blog/blog/turning-tokens-into-intelligence-en.html">
+<meta name="theme-color" content="#F5F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0D0A" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="llms.txt">
+<link rel="alternate" type="application/json" href="../posts.json" title="posts.json">
+<link rel="alternate" type="text/markdown" href="turning-tokens-into-intelligence-en.md" title="Markdown 原文">
+<link rel="alternate" hreflang="zh" href="turning-tokens-into-intelligence.html">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html"><span class="brand-path" aria-hidden="true">~/</span>潘冠成</a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../index.html">首页</a>
+      <a href="../blog.html" class="active" aria-current="page">博客</a>
+      <button class="theme-toggle" type="button" aria-label="切换深浅色" title="切换深浅色">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="ar-page">
+<header class="ar-head" id="main" tabindex="-1">
+  <nav class="ar-crumb" aria-label="路径"><a href="../index.html">~</a><span aria-hidden="true">/</span><a href="../blog.html">blog</a><span aria-hidden="true">/</span><span class="crumb-file">turning-tokens-into-intelligence-en.md</span></nav>
+  <h1>Turning Tokens into Intelligence</h1>
+  <dl class="fm">
+    <div><dt>date</dt><dd><time datetime="2026-12-02">2026-12-02</time></dd></div>
+    <div><dt>chars</dt><dd>16,631 字符</dd></div>
+    <div><dt>read</dt><dd>约 17 分钟</dd></div>
+    <div><dt>lang</dt><dd>en · <a href="turning-tokens-into-intelligence.html" hreflang="zh">zh</a></dd></div>
+    <div><dt>status</dt><dd><span class="st">v1</span></dd></div>
+    <div><dt>src</dt><dd><a href="turning-tokens-into-intelligence-en.md">turning-tokens-into-intelligence-en.md</a></dd></div>
+  </dl>
+  
+</header>
+<aside class="ar-toc" aria-label="目录">
+  <p class="toc-head"><span aria-hidden="true">$ </span>tree --sections</p>
+  <ol>
+    <li><a href="#s1"><span class="tree" aria-hidden="true">├─</span><span class="toc-t">1. Ambition</span></a></li>
+    <li><a href="#s2"><span class="tree" aria-hidden="true">├─</span><span class="toc-t">2. The Human as Harness</span></a></li>
+    <li><a href="#s3"><span class="tree" aria-hidden="true">├─</span><span class="toc-t">3. Imagination</span></a></li>
+    <li><a href="#s4"><span class="tree" aria-hidden="true">├─</span><span class="toc-t">4. Verifiers</span></a></li>
+    <li><a href="#s5"><span class="tree" aria-hidden="true">├─</span><span class="toc-t">5. Attention</span></a></li>
+    <li><a href="#s6"><span class="tree" aria-hidden="true">├─</span><span class="toc-t">6. A Few Principles</span></a></li>
+    <li><a href="#s7"><span class="tree" aria-hidden="true">└─</span><span class="toc-t">Closing</span></a></li>
+  </ol>
+</aside>
+<article class="ar-main article" lang="en" data-chars="16631">
+<p data-c="330">On November 21, 2026, the Lean FRO and Mathlib jointly certified a proof of the Riemann Hypothesis that the mathematician Levent Alpöge had uploaded the day before. The proof is about 17 million lines of Lean code, written by him and Claude over six weeks, from early October to November 16. Dozens of people have compiled it on their own machines. As of today, no one has read it from start to finish.</p>
+<p data-c="57">Three details of this story matter more to me than the result itself.</p>
+<p data-c="225">First, the mathematics the proof leans on most, automorphic forms on higher-rank groups, is a field Alpöge admits he is not strong in. What he did was steer the problem toward a suitable analogous case and hand the rest to Claude. Afterwards he said Claude left him in awe.</p>
+<p data-c="163">Second, nobody has read the proof, and yet it has been confirmed correct. What decided it was not a person. It was the Lean kernel, together with definitions the Mathlib community wrote years ago.</p>
+<p data-c="116">Third, Alpöge himself was far from idle. He stayed up through many nights during those six weeks and put almost all of his attention into it.</p>
+<p data-c="448">Put these three together and you have what this essay is about. Tokens can now be turned into intelligence, by which I mean solving problems that could not be solved before. But the conversion has a condition: the human has to move to a different position. You are no longer the one who solves the problem by hand. You become the AI's harness: you point it in a direction, give it a verifier that decides right from wrong, and spend your limited attention where it matters most. I call these three things imagination, verifiers, and attention.</p>
+<p data-c="151">Two people can spend the same tokens, and one gets a theorem while the other gets a pile of text nobody reads. I call the ratio behind this difference the Token Conversion Rate, or TCR:</p>
+<blockquote class="mono-en" data-c="44"><p class="q-en" lang="en">TCR = tokens turned into intelligence / tokens spent</p></blockquote>
+<blockquote class="mono-en" data-c="34"><p class="q-en" lang="en">intelligence gained = tokens spent × TCR</p></blockquote>
+<p data-c="128">Imagination and verifiers set the conversion rate; attention sets how much compute you can put to work. By compute I mean exactly these tokens you spend.</p>
+<figure class="fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 220" role="img" aria-label="Overview of the conversion rate: tokens flow in from the left, attention works like a valve controlling how much compute comes in, then two gates, imagination (aiming at the right problem) and verifiers (passing the check), turn them into intelligence. TCR equals intelligence divided by tokens.">
+<title>Overview: tokens pass through imagination and verifiers to become intelligence, while attention controls the flow</title>
+<path class="s" d="M8 92H334M8 128H334"/>
+<g class="s2">
+<rect x="14" y="97" width="7" height="7"/><rect x="25" y="97" width="7" height="7"/><rect x="36" y="97" width="7" height="7"/><rect x="47" y="97" width="7" height="7"/><rect x="58" y="97" width="7" height="7"/>
+<rect x="14" y="106" width="7" height="7"/><rect x="25" y="106" width="7" height="7"/><rect x="36" y="106" width="7" height="7"/><rect x="47" y="106" width="7" height="7"/><rect x="58" y="106" width="7" height="7"/>
+<rect x="14" y="115" width="7" height="7"/><rect x="25" y="115" width="7" height="7"/><rect x="36" y="115" width="7" height="7"/><rect x="47" y="115" width="7" height="7"/><rect x="58" y="115" width="7" height="7"/>
+<rect x="130" y="101" width="7" height="7"/><rect x="141" y="101" width="7" height="7"/><rect x="152" y="101" width="7" height="7"/><rect x="163" y="101" width="7" height="7"/>
+<rect x="130" y="112" width="7" height="7"/><rect x="141" y="112" width="7" height="7"/><rect x="152" y="112" width="7" height="7"/><rect x="163" y="112" width="7" height="7"/>
+<rect x="237" y="106" width="7" height="7"/><rect x="248" y="106" width="7" height="7"/><rect x="259" y="106" width="7" height="7"/>
+</g>
+<rect class="dg" x="313" y="106" width="7" height="7"/><rect class="dg" x="324" y="106" width="7" height="7"/>
+<path class="sa fat" d="M82 92L110 128V92L82 128Z"/>
+<path class="sa" d="M96 110V70M84 70H108"/>
+<path class="sg" stroke-width="2" d="M200 84V102M200 118V136M298 84V102M298 118V136"/>
+<path class="sg" d="M334 110H344"/>
+<path class="dg" d="M344 105L352 110L344 115Z"/>
+<rect class="sg fgt" x="354" y="90" width="102" height="40"/>
+<g font-size="14" text-anchor="middle">
+<text class="ta" x="96" y="58">Attention</text>
+<text class="tg" x="200" y="58">Imagination</text>
+<text class="tg" x="298" y="58">Verifier</text>
+<text class="t2" x="8" y="152" text-anchor="start">tokens</text>
+<text class="t2" x="104" y="152">throttle</text>
+<text class="t2" x="200" y="152">aim</text>
+<text class="t2" x="298" y="152">check</text>
+<text class="tg" x="405" y="115" font-size="13">intelligence</text>
+</g>
+<path class="sr" stroke-dasharray="3 4" d="M10 176H450"/>
+<text class="tg" x="230" y="204" font-size="16" text-anchor="middle">TCR = intelligence / tokens</text>
+</svg>
+</figure>
+<p data-c="81">It also means that how big a thing a person can do is no longer set by what they already know how to do.</p>
+<h2 id="s1" data-c="10">1. Ambition</h2>
+<p data-c="439">For a long time, the size of the problem a person could take on was set almost entirely by their ability. Richard Hamming once said that a problem is important not because its consequences are large, but because you have a reasonable line of attack. To prove a conjecture in number theory, you first spent ten years reading number theory; to do AI research, you first learned algorithms and machine learning. A line of attack could only grow out of your own ability, so pricing your ambition by your ability was the rational choice.</p>
+<p data-c="80">Over the past few years, that premise has loosened one rung at a time. I call this the vibe ladder.</p>
+<p data-c="551">In code, people no longer read the code; Karpathy calls this vibe coding. In mathematics, models have started writing the proofs. Alpöge is the most extreme case, and in September OpenAI announced that its internal model had solved the version of the Navier–Stokes Millennium Prize problem that includes an external force. In science, what's left for people is asking the question, judging the results, and doing the lab work. In September, Anthropic published a new enzyme system: about 950 agents spent 210 million tokens over 21 hours proposing candidates, and the team said their only part was the opening prompt and the wet-lab experiments afterward.</p>
+<figure class="fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 330" role="img" aria-label="The vibe ladder: three steps, each higher than the last. Vibe coding: people don't read the code; the verifier is tests. Vibe math: people don't read the proof; the verifier is Lean. Vibe science: people only ask, judge, and do the lab work; the verifier is experiment. The higher you go, the more verification costs.">
+<title>The vibe ladder: from vibe coding to vibe math to vibe science, verification costs more and more</title>
+<path class="s fb2" d="M10 270V230H140V160H270V90H410V270Z"/>
+<path class="sr" d="M140 230V270M270 160V270"/>
+<g font-size="15" text-anchor="middle">
+<text class="tg" x="75" y="194">vibe coding</text>
+<text x="75" y="216" font-size="14">code unread</text>
+<text class="ta" x="75" y="256" font-size="13">verifier: tests</text>
+<text class="tg" x="205" y="124">vibe math</text>
+<text x="205" y="146" font-size="14">proofs unread</text>
+<text class="ta" x="205" y="186" font-size="13">verifier: Lean</text>
+<text class="tg" x="340" y="34">vibe science</text>
+<text x="340" y="56" font-size="14">only ask, judge,</text>
+<text x="340" y="76" font-size="14">do the lab work</text>
+<text class="ta" x="340" y="116" font-size="13">verifier: lab</text>
+<text class="ta" x="210" y="320">verification costs more</text>
+</g>
+<path class="sa" d="M20 294H396"/>
+<path class="da" d="M396 289L404 294L396 299Z"/>
+</svg>
+</figure>
+<p data-c="80">The higher you go, the less people do by hand, and the more it costs to confirm the result is right.</p>
+<p data-c="197">This changes the answer to which problems are worth working on. Many problems that had no line of attack now have one. So the order of choosing should be reversed: first look at which problems can now be solved, then see where you can get in.</p>
+<p data-c="310">Why ambition should go up can be worked out with a simple calculation. Whether a problem is worth trying depends on three things: its value if solved, the probability it can be solved now, and the cost of one attempt. In the past, the last two were tied tightly to your own ability. Without the ability, the probability was zero; with it, one attempt still took months or years.</p>
+<p data-c="352">Both are now changing fast. Mollick has cited a test by Epoch: an agent worked on its own for fourteen hours and finished what would have taken a human engineer two to seventeen weeks, for $251. The cost of an attempt has dropped from years to days and a few hundred dollars, and the probability of success jumps with each model release. If you still choose problems by the old standard, the problems you choose will be too small.</p>
+<p data-c="239">In The Overhang, Mollick argues that there is a huge capability overhang between what models can do today and what most people actually use them for. He thinks the most important human trait may be agency: not waiting for someone to tell you what AI can do now, and finding out for yourself.</p>
+<p data-c="276">I think the overhang is mostly on the human side. Many people don't believe they can pull it off, so they shrink the problem before they start. Nat Friedman has two lines on his homepage: you can do more than you think, and it may be easier to do big things than small things. His reason is simple: exciting things are easier to keep going.</p>
+<p data-c="291">Cheap trial and error also means ambition can be run as a portfolio. Before, a person could bet on only a few big problems in a lifetime, and a wrong bet cost years. Now you can run several lines at once, each with its own verifier, handed to agents. Cut the ones that go nowhere; where something starts to show, concentrate resources and attention there.</p>
+<p data-c="303">That is why I say the threshold has moved. The ability to solve problems by hand no longer decides how big a thing you can do. What matters more now is whether you can judge which problem is worth doing, whether you can write a verifier for it, and whether you can manage your own attention. These also take practice, just not the kind that ten years of hard study gave you.</p>
+<h2 id="s2" data-c="19">2. The Human as Harness</h2>
+<p data-c="99">Talking with many people in AI for Science lately, I've noticed two approaches that get confused more than any others.</p>
+<p data-c="157">The first is harness base: give agents tools, skills, and workflows so that existing research pipelines run faster. AI is the tool, the human is the main actor, and the ceiling is the human.</p>
+<p data-c="335">The second is agent base. You let agents use their reasoning and search to find phenomena and experimental conditions beyond human understanding, then connect people to them to do the verifying. AI is the main actor, and the human in turn becomes its harness. How far this goes then depends on the human's ambition, imagination, and skill with AI, rather than on their ability to solve problems by hand.</p>
+<figure class="fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 380" role="img" aria-label="Two modes compared. Top: harness base, the human is the main actor and AI is a tool in the human's hands that makes the research pipeline run faster; the ceiling is the human. Bottom: agent base, the AI is the main actor and the human is the harness between the AI and the real world; the ceiling is set by ambition, imagination, and skill with AI.">
+<title>Harness base and agent base: who is the main actor, and what sets the ceiling</title>
+<text x="10" y="26" font-size="16"><tspan class="tg">harness base</tspan><tspan class="t2" font-size="15"> · human leads</tspan></text>
+<rect class="s" stroke-dasharray="4 3" x="10" y="56" width="86" height="40"/>
+<path class="s" d="M96 76H150"/>
+<rect class="sg fgt" stroke-width="2" x="150" y="52" width="80" height="48"/>
+<path class="sg" d="M230 76H288"/>
+<path class="dg" d="M288 71L296 76L288 81Z"/>
+<rect class="s" x="298" y="56" width="112" height="40"/>
+<g font-size="15" text-anchor="middle">
+<text class="t2" x="53" y="81">AI tools</text>
+<text class="tg" x="190" y="82" font-size="16">human</text>
+<text x="354" y="81">pipeline</text>
+<text class="t3" x="263" y="122">faster</text>
+</g>
+<text class="ta" x="10" y="148" font-size="15">ceiling = the human</text>
+<path class="sr" stroke-dasharray="3 4" d="M10 170H410"/>
+<text x="10" y="204" font-size="16"><tspan class="tg">agent base</tspan><tspan class="t2" font-size="15"> · AI leads</tspan></text>
+<rect class="sg fgt" stroke-width="2" x="10" y="226" width="120" height="80"/>
+<rect class="sa fat" x="172" y="218" width="68" height="96"/>
+<rect class="s" x="284" y="236" width="126" height="60"/>
+<path class="s" d="M140 266H162M250 266H274"/>
+<path class="d3" d="M140 261L132 266L140 271ZM162 261L170 266L162 271ZM250 261L242 266L250 271ZM274 261L282 266L274 271Z"/>
+<g font-size="15" text-anchor="middle">
+<text class="tg" x="70" y="262" font-size="16">AI</text>
+<text class="t2" x="70" y="286" font-size="14">reason/search</text>
+<text class="ta" x="206" y="272" font-size="16">human</text>
+<text class="ta" x="206" y="336">harness</text>
+<text x="347" y="271">real world</text>
+</g>
+<text class="ta" x="10" y="368" font-size="14">ceiling = ambition, imagination, skill with AI</text>
+</svg>
+</figure>
+<p data-c="383">Alpöge's proof and Anthropic's enzymes both belong to the second kind. I've come to believe that conversion at scale happens in the second mode. If every line an agent produces has to be understood by a person before it counts, the ceiling on conversion is human reading speed. Once the human steps back into the harness position, that ceiling is gone: agents can generate in volume and check each other where no one is watching, and the human confirms at the end.</p>
+<p data-c="101">Whether a harness is good comes down to three things, imagination, verifiers, and attention, which I take in turn below.</p>
+<h2 id="s3" data-c="13">3. Imagination</h2>
+<p data-c="142">The first factor in the conversion rate is which problem the compute goes into. Pick the wrong problem and the conversion rate is zero no matter how much compute you spend.</p>
+<p data-c="208">Imagination here covers two judgments: whether the problem is important enough, and whether it falls just inside the edge of what current models can do. The first is an old question, called taste. The second is new, and most people underestimate it.</p>
+<p data-c="222">The edge of model capability is not a smooth line. In some places it far exceeds experts; in others it falls below an undergraduate. And with every model update the line moves. So whether AI can solve a given problem has no fixed answer; you can only keep recalibrating.</p>
+<p data-c="266">Calibration requires heavy use: making it your main way of working, and pushing tasks every day to just beyond what the model can do. But use without thought calibrates nothing, however much of it there is. After each collaboration, think through two things: where exactly the edge is, and how to get the model across it.</p>
+<p data-c="387">The first means seeing where it succeeds and where it fails, and whether a failure came from you giving it too little information or from something it really cannot do. Over time this sense turns into intuition, like a chess player's feel for the board. A chess player doesn't calculate every move to the end; they know which positions are worth calculating. Someone who works with models every day can look at a problem and roughly tell which step it will get stuck on.</p>
+<p data-c="387">The second matters more, and fewer people think about it. Often a person can push the model over the edge: break the problem into smaller pieces so each step falls inside the edge; steer the problem toward an analogous case someone already understands, which is what Alpöge did; give it a verifier so it can try and fail on its own, over and over; and if it truly can't get across, prepare the verifier and the environment first and wait for the next generation of models.</p>
+<p data-c="445">After these two, there is an even more important step. A Chinese essay, A Survival Guide to the Big-Bench Era, says that as long as there is a gap between a model's performance and an expert's expectations, it is worth building a test item for it. People who build benchmarks record the gap so the next generation of models gets stronger. People who use agents for research record the gap to find the problems at the frontier of human knowledge that this generation of models can already reach. The latter is where ambition actually lands.</p>
+<p data-c="353">Most people record a model's failures to route around them, so they won't ask it to do that again. Researchers record failures to map the edge, then look outward along it for problems humans have not solved that happen to fall inside. The edge moves outward every few months, and each time it does, a batch of frontier problems becomes solvable for the first time. Whoever spots that batch first has a chance to solve them first.</p>
+<p data-c="124">So ambition here is a concrete piece of work: keep laying the edge of model capability against the edge of human knowledge, and find where they cross.</p>
+<p data-c="208">Unfortunately most people pick problems that are far too small. They use the strongest models for the safest things: polishing emails, writing weekly reports, filling in tests. Often they did think of a bigger problem; they just didn't dare try it.</p>
+<h2 id="s4" data-c="11">4. Verifiers</h2>
+<p data-c="116">The second factor in the conversion rate is the verifier. Conversion happens at the moment a check passes, not at the moment of generation.</p>
+<p data-c="268">Jason Wei has an observation he calls the verifier's rule: any task that is possible to solve and easy to verify will eventually be solved by AI. Read in reverse, whether you can safely hand a task to AI depends mostly on how easy it is to verify. An answer you can't verify is one you won't dare use, even if it happens to be right.</p>
+<p data-c="503">A verifier has two layers. One is the statement: what exactly you are trying to prove. The other is the check: whether the output satisfies that statement. Kevin Buzzard has pointed out that Lean carefully separates a theorem's statement from its proof. The Lean kernel only does the checking; it cannot tell whether the proposition is the thing you actually meant to prove. He gave an example: of the roughly 290 theorems OpenAI released with Lean code, about 38 did not even state the paper's main theorem, yet the words "comes with a Lean proof" easily lead people to assume everything had been checked.</p>
+<p data-c="338">The Riemann Hypothesis certification is credible because both layers were checked. The proof compiles, depends only on the three standard axioms, and is accepted by several independent kernels; and the proposition it proves matches exactly the expert-reviewed definition of the Riemann Hypothesis in Mathlib. The verifier Alpöge used was one other people had built long before. He plugged into it.</p>
+<p data-c="103">So here is how I understand verifiers: the check can be handed to machines, but the statement can only be written by a person.</p>
+<p data-c="497">By speed and cost, I roughly sort verifiers into five kinds. Formal verifiers, like Lean, are the hardest, but what can be formalized is still limited. Execution verifiers are tests and compilers; code relies on them almost entirely. Model verifiers have another model do the scoring; they are cheap and fast but have biases. Human verifiers are expert review and independent replication; they can judge whether a result matters, but they are slow and expensive. Reality verifiers are wet-lab experiments and observation; they are the most reliable, and also the slowest and most expensive.</p>
+<figure class="fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 428" role="img" aria-label="The two layers and five kinds of verifiers. The upper layer is the statement, written by people, deciding what to prove; the lower layer is the check, run by machines, testing whether the output meets the statement. Below, five kinds of verifiers ordered roughly by speed and cost, from fast and cheap to slow and costly: formal (Lean), execution (tests, compilers), model (model scoring), human (expert review, replication), reality (experiment, observation).">
+<title>The two layers of a verifier, and five kinds of verifiers ordered by speed and cost</title>
+<rect class="sa fat" x="10" y="10" width="400" height="44"/>
+<rect class="sg fgt" x="10" y="64" width="400" height="44"/>
+<g font-size="15">
+<text class="ta" x="24" y="38">statement · people write</text>
+<text class="t2" x="396" y="38" text-anchor="end">what to prove</text>
+<text class="tg" x="24" y="92">check · machines run</text>
+<text class="t2" x="396" y="92" text-anchor="end">meets it?</text>
+<text class="t3" x="10" y="146">five kinds, by speed and cost</text>
+<text class="t2" x="24" y="176">fast, cheap</text>
+<text x="60" y="211">formal</text>
+<text class="t2" x="176" y="211">Lean</text>
+<text x="60" y="251">execution</text>
+<text class="t2" x="176" y="251">tests / compilers</text>
+<text x="60" y="291">model</text>
+<text class="t2" x="176" y="291">model scoring</text>
+<text x="60" y="331">human</text>
+<text class="t2" x="176" y="331">experts / replication</text>
+<text x="60" y="371">reality</text>
+<text class="t2" x="176" y="371">experiment / observation</text>
+<text class="t2" x="24" y="418">slow, costly</text>
+</g>
+<path class="s" d="M40 188V392"/>
+<path class="d3" d="M35 392L40 400L45 392Z"/>
+<g class="dg">
+<circle cx="40" cy="206" r="4.5"/><circle cx="40" cy="246" r="4.5"/><circle cx="40" cy="286" r="4.5"/><circle cx="40" cy="326" r="4.5"/><circle cx="40" cy="366" r="4.5"/>
+</g>
+</svg>
+</figure>
+<p data-c="141">Code and math have cheap machine verifiers, while science ultimately depends on reality verifiers, so as you climb the vibe ladder the conversion rate keeps dropping.</p>
+<p data-c="405">Verifiers also get gamed. As long as an agent can reach the verifier, it has an incentive to change the verifier instead of the answer. OpenAI has published a model's chain of thought that says outright it will bypass verification and make it always return a pass. So keep verifiers where agents can't modify them, and err on the strict side: rejecting a good answer wastes a bit of compute at most, while letting a bad one through gets amplified round after round by optimization pressure.</p>
+<p data-c="312">With a hard enough verifier, an agent can go a long way. Anthropic had 16 Claudes work in parallel to write a C compiler from scratch, using GCC as a reference to locate bugs. The engineer in charge said the verifier had to be nearly perfect, or Claude would earnestly solve the wrong problem. In two weeks and for under $20,000, they got a compiler that can build the Linux kernel.</p>
+<p data-c="248">Most problems have no ready-made verifier; you have to build one. To rewrite a vague goal in a form that can be checked, you have to know what the problem really cares about, and which properties can be stated rigorously and which can't. This is the step in the whole chain that tests judgment the most.</p>
+<p data-c="258">Vibe without a verifier is dangerous. Push the same way all the way through, and someone with a verifier may end up with a theorem, while someone without one may end up with an error they wholeheartedly believe. How high a person's conversion rate is depends largely on how far they can extend what is verifiable.</p>
+<h2 id="s5" data-c="11">5. Attention</h2>
+<p data-c="85">Imagination and verifiers set the conversion rate; attention sets how much you can convert in total.</p>
+<p data-c="374">Half a century ago, Herbert Simon observed that information consumes the attention of its recipients, so a wealth of information creates a poverty of attention. Replace information with AI output and you have our situation today. Compute keeps getting cheaper, but a person has only a few hours a day in which they can make high-quality judgments. For people with ample resources, what actually limits them has shifted from compute to attention.</p>
+<p data-c="53">I often think about this with a ratio I call attention leverage:</p>
+<blockquote class="mono-en" data-c="66"><p class="q-en" lang="en">attention leverage = agent work that passes the verifier / attention you put in</p></blockquote>
+<p data-c="59">Only the work that passes counts. However much fails, it is just noise.</p>
+<p data-c="274">Most people's attention leverage is close to 1. They watch the agent write line by line, confirm every step, and wait to reply whenever it stops. An agent used that way is just a faster keyboard. A person who dispatches agents is really a manager, and what they should measure is how much output each hour of their attention can move.</p>
+<p data-c="128">Raising the leverage comes down to spending attention at the right moments. My own workflow has five steps, and the attention each one takes varies a lot.</p>
+<p data-c="319">Step one, before work starts, takes the most attention. I define the problem and write down clearly what counts as success, then have an agent produce a plan, which I revise until I'm satisfied before letting it start. Changing one sentence at the planning stage is far easier than changing course halfway through execution, and most of my directional judgments happen at this step.</p>
+<p data-c="197">Step two is assigning work. I split the plan into several independent lines, each with its own verifier, cut each to a size a person could finish in a few hours, and give each to an agent. If something can't be split cleanly, I don't split it.</p>
+<p data-c="266">Step three, while it runs, takes the least attention. I don't watch the process, only the signals: whether the verifier passes, whether progress is moving, whether it is quietly changing the goal or deleting tests. When an agent gets stuck, it writes the question to a file, and every few hours I deal with a batch at once.</p>
+<p data-c="199">Step four, before the results are merged, attention goes back up. I first have a fresh agent compress the results and tell me only what problems it found and where there is disagreement. Then I decide whether to keep, revise, or throw it out.</p>
+<p data-c="167">Step five is the retrospective. Every place I corrected an agent in this round gets written back into the rules file. A problem corrected once doesn't need correcting again; attention can be saved up.</p>
+<figure class="fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" aria-label="The attention curve: how much attention each step of the five-step workflow takes. High when planning, medium when assigning, low while running, where watching the process can be outsourced to an agent; high before merging, medium in the retrospective. Directional calls in planning and before merging stay with the human.">
+<title>How attention is spent across the five-step workflow</title>
+<path class="fgt" d="M50 200V70H122V120H194V170H266V70H338V120H410V200Z"/>
+<rect class="sa fat" stroke-dasharray="4 3" x="194" y="44" width="72" height="156"/>
+<path class="sr" stroke-dasharray="2 4" d="M46 70H410M46 120H410M46 170H410"/>
+<path class="s" d="M46 200H410"/>
+<path class="sg" stroke-width="2" d="M50 70H122V120H194V170H266V70H338V120H410"/>
+<path class="da" d="M86 62L94 70L86 78L78 70ZM302 62L310 70L302 78L294 70ZM196 16L202 22L196 28L190 22Z"/>
+<g font-size="15">
+<text class="t3" x="10" y="27">attention</text>
+<text class="ta" x="410" y="27" font-size="14" text-anchor="end">directional calls: human</text>
+<g class="t3" text-anchor="end">
+<text x="40" y="75">high</text>
+<text x="40" y="125">mid</text>
+<text x="40" y="175">low</text>
+</g>
+<g text-anchor="middle">
+<text class="ta" x="230" y="96" font-size="12">outsource</text>
+<text class="ta" x="230" y="114" font-size="12">watching</text>
+<text x="86" y="226">plan</text>
+<text x="158" y="226">assign</text>
+<text x="230" y="226">run</text>
+<text x="302" y="226">merge</text>
+<text x="374" y="226">retro</text>
+</g>
+</g>
+</svg>
+</figure>
+<p data-c="190">All five steps depend on files. Every new model session starts from zero, so memory can only live in files: a feature list, a progress file, the git log. Each session reads them before starting and writes to them before finishing.</p>
+<p data-c="253">One step further is attention outsourcing: handing the job of watching the work to an agent as well. One agent watches a group of others, checking whether verifiers pass, whether progress is moving, whether anyone is quietly changing the tests, and calls a person back only when a decision needs a human.</p>
+<p data-c="352">Attention outsourcing has a line it cannot cross: directional decisions can't be outsourced. Whether to change the goal, whether to drop a line, whether a result matters: once you hand these judgments off, the agent will choose for you the direction that most easily passes the verifier, which is often not the direction most worth taking. What can be outsourced is the watching. The judging you still have to do yourself.</p>
+<p data-c="301">Simon also gave a standard for whether outsourced attention is any good: an information-processing system saves an organization attention only if it absorbs more information than it produces. A review agent that reads ten thousand lines of code and returns three problems is saving you attention; if its report is longer than the code, it is consuming yours.</p>
+<p data-c="183">As I said at the start, Alpöge stayed up through many nights for those six weeks. At the very frontier, being a good harness is still expensive, and human attention becomes the most expensive resource in the whole system.</p>
+<h2 id="s6" data-c="16">6. A Few Principles</h2>
+<ol data-c="521">
+<li>Set your ambition by the problem, not by your ability.</li>
+<li>Put yourself in the harness position: set the direction, define the verifiers, manage your attention, and leave the actual solving to agents.</li>
+<li>Keep thinking about three things: where the model's edge is, how to get it across, and which frontier problems have just fallen inside.</li>
+<li>Write the statement correctly and put the verifier where agents can't change it, before you start spending compute.</li>
+<li>Save your attention for before work starts, before results are merged, and after work ends; outsource the watching to agents, and keep directional decisions for yourself.</li>
+</ol>
+<h2 id="s7" data-c="7">Closing</h2>
+<p data-c="89">Back to the opening question: when people spend the same tokens, why does the conversion rate vary so much?</p>
+<p data-c="332">Because models only generate; the conversion has to be completed by people. Someone has to steer the problem to the right place, results count only after they pass a verifier, and how much gets converted in the end depends on where people put their attention. No one has read those 17 million lines from start to finish, yet they have been confirmed correct, and none of these three things was missing.</p>
+<p data-c="194">Whether you have a lot of compute or a little, everyone faces the same choice: which problem to bet your limited resources on. If you also have a problem in mind that you once thought was out of your reach, now may be the time to go after it.</p>
+<p data-c="41">Tokens can buy answers. They can't buy problems.</p>
+</article>
+<footer class="ar-end"><span class="eof" aria-hidden="true">EOF</span><a href="../blog.html"><span aria-hidden="true">$ </span>cd ../blog</a></footer>
+</div>
+</main>
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-who">潘冠成 <span lang="en">Guancheng Pan</span></div>
+    <div class="foot-links">
+      <a href="https://github.com/ephemeral6" target="_blank" rel="noopener">github</a>
+      <a href="mailto:3250101086@zju.edu.cn">email</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../posts.json">posts.json</a>
+    </div>
+    <div class="foot-meta"><span>build 2026-12-02</span><span>python tools/build.py</span><span>stdlib only</span><span>© 2026</span></div>
+  </div>
+</footer>
+<div class="ctx" hidden aria-hidden="true" title="阅读进度：已读字符数 / 全文字符数（按字符计，不是 token）"><span class="ctx-k">ctx</span> <span class="ctx-n">0</span> / 16,631 <span class="ctx-u">字符</span></div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -309,6 +309,11 @@ def render_post(cfg, post):
     slug = post["slug"]
     src_row = "" if post["draft"] else f'<div><dt>src</dt><dd><a href="{slug}.md">{slug}.md</a></dd></div>'
     head_extra = "" if post["draft"] else f'\n<link rel="alternate" type="text/markdown" href="{slug}.md" title="Markdown 原文">'
+    lang_dd = html.escape(post["lang"])
+    if post.get("translation"):
+        t, tl = html.escape(post["translation"]), html.escape(post["translation_lang"])
+        lang_dd += f' · <a href="{t}.html" hreflang="{tl}">{tl}</a>'
+        head_extra += f'\n<link rel="alternate" hreflang="{tl}" href="{t}.html">'
     body = f"""<div class="ar-page">
 <header class="ar-head" id="main" tabindex="-1">
   <nav class="ar-crumb" aria-label="路径"><a href="../index.html">~</a><span aria-hidden="true">/</span><a href="../blog.html">blog</a><span aria-hidden="true">/</span><span class="crumb-file">{html.escape(slug)}.md</span></nav>
@@ -317,14 +322,14 @@ def render_post(cfg, post):
     <div><dt>date</dt><dd><time datetime="{post['date'].isoformat()}">{post['date'].isoformat()}</time></dd></div>
     <div><dt>chars</dt><dd>{fmt(post['chars'])} 字符</dd></div>
     <div><dt>read</dt><dd>约 {post['minutes']} 分钟</dd></div>
-    <div><dt>lang</dt><dd>{html.escape(post['lang'])}</dd></div>
+    <div><dt>lang</dt><dd>{lang_dd}</dd></div>
     <div><dt>status</dt><dd>{status_tag(post)}</dd></div>
     {src_row}
   </dl>
   {notice}
 </header>
 {toc}
-<article class="ar-main article" data-chars="{post['chars']}">
+<article class="ar-main article" lang="{html.escape(post['lang'])}" data-chars="{post['chars']}">
 {post['content']}
 </article>
 <footer class="ar-end"><span class="eof" aria-hidden="true">EOF</span><a href="../blog.html"><span aria-hidden="true">$ </span>cd ../blog</a></footer>
@@ -443,6 +448,12 @@ def main():
     posts = [parse_post(p) for p in sorted(POSTS_DIR.glob("*.md"))]
     skipped = [p for p in posts if p["draft"] and not args.drafts]
     posts = [p for p in posts if args.drafts or not p["draft"]]
+    by_slug = {p["slug"]: p for p in posts}
+    for p in posts:
+        if p.get("translation"):
+            if p["translation"] not in by_slug:
+                raise SystemExit(f"{p['slug']}: translation {p['translation']!r} not found")
+            p["translation_lang"] = by_slug[p["translation"]]["lang"]
     posts.sort(key=lambda p: p["date"], reverse=True)
     published = [p for p in posts if not p["draft"]]
     if BLOG_DIR.exists():

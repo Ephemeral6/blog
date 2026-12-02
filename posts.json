@@ -6,6 +6,17 @@
   "chars_note": "chars = non-whitespace characters of the rendered post body, not tokens",
   "posts": [
     {
+      "slug": "turning-tokens-into-intelligence-en",
+      "title": "Turning Tokens into Intelligence",
+      "date": "2026-12-02",
+      "lang": "en",
+      "chars": 16631,
+      "reading_minutes": 17,
+      "path": "blog/turning-tokens-into-intelligence-en.html",
+      "url": "https://ephemeral6.github.io/blog/blog/turning-tokens-into-intelligence-en.html",
+      "markdown": "https://ephemeral6.github.io/blog/blog/turning-tokens-into-intelligence-en.md"
+    },
+    {
       "slug": "turning-tokens-into-intelligence-v1",
       "title": "Turning Tokens into Intelligence（早期版本）",
       "date": "2026-12-02",

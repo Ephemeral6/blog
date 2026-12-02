@@ -2,6 +2,7 @@
 slug: turning-tokens-into-intelligence
 date: 2026-12-02
 draft: false
+translation: turning-tokens-into-intelligence-en
 ---
 # Turning Tokens into Intelligence
 

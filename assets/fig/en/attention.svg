@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" aria-label="The attention curve: how much attention each step of the five-step workflow takes. High when planning, medium when assigning, low while running, where watching the process can be outsourced to an agent; high before merging, medium in the retrospective. Directional calls in planning and before merging stay with the human.">
+<title>How attention is spent across the five-step workflow</title>
+<path class="fgt" d="M50 200V70H122V120H194V170H266V70H338V120H410V200Z"/>
+<rect class="sa fat" stroke-dasharray="4 3" x="194" y="44" width="72" height="156"/>
+<path class="sr" stroke-dasharray="2 4" d="M46 70H410M46 120H410M46 170H410"/>
+<path class="s" d="M46 200H410"/>
+<path class="sg" stroke-width="2" d="M50 70H122V120H194V170H266V70H338V120H410"/>
+<path class="da" d="M86 62L94 70L86 78L78 70ZM302 62L310 70L302 78L294 70ZM196 16L202 22L196 28L190 22Z"/>
+<g font-size="15">
+<text class="t3" x="10" y="27">attention</text>
+<text class="ta" x="410" y="27" font-size="14" text-anchor="end">directional calls: human</text>
+<g class="t3" text-anchor="end">
+<text x="40" y="75">high</text>
+<text x="40" y="125">mid</text>
+<text x="40" y="175">low</text>
+</g>
+<g text-anchor="middle">
+<text class="ta" x="230" y="96" font-size="12">outsource</text>
+<text class="ta" x="230" y="114" font-size="12">watching</text>
+<text x="86" y="226">plan</text>
+<text x="158" y="226">assign</text>
+<text x="230" y="226">run</text>
+<text x="302" y="226">merge</text>
+<text x="374" y="226">retro</text>
+</g>
+</g>
+</svg>

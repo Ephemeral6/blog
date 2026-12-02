@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 220" role="img" aria-label="Overview of the conversion rate: tokens flow in from the left, attention works like a valve controlling how much compute comes in, then two gates, imagination (aiming at the right problem) and verifiers (passing the check), turn them into intelligence. TCR equals intelligence divided by tokens.">
+<title>Overview: tokens pass through imagination and verifiers to become intelligence, while attention controls the flow</title>
+<path class="s" d="M8 92H334M8 128H334"/>
+<g class="s2">
+<rect x="14" y="97" width="7" height="7"/><rect x="25" y="97" width="7" height="7"/><rect x="36" y="97" width="7" height="7"/><rect x="47" y="97" width="7" height="7"/><rect x="58" y="97" width="7" height="7"/>
+<rect x="14" y="106" width="7" height="7"/><rect x="25" y="106" width="7" height="7"/><rect x="36" y="106" width="7" height="7"/><rect x="47" y="106" width="7" height="7"/><rect x="58" y="106" width="7" height="7"/>
+<rect x="14" y="115" width="7" height="7"/><rect x="25" y="115" width="7" height="7"/><rect x="36" y="115" width="7" height="7"/><rect x="47" y="115" width="7" height="7"/><rect x="58" y="115" width="7" height="7"/>
+<rect x="130" y="101" width="7" height="7"/><rect x="141" y="101" width="7" height="7"/><rect x="152" y="101" width="7" height="7"/><rect x="163" y="101" width="7" height="7"/>
+<rect x="130" y="112" width="7" height="7"/><rect x="141" y="112" width="7" height="7"/><rect x="152" y="112" width="7" height="7"/><rect x="163" y="112" width="7" height="7"/>
+<rect x="237" y="106" width="7" height="7"/><rect x="248" y="106" width="7" height="7"/><rect x="259" y="106" width="7" height="7"/>
+</g>
+<rect class="dg" x="313" y="106" width="7" height="7"/><rect class="dg" x="324" y="106" width="7" height="7"/>
+<path class="sa fat" d="M82 92L110 128V92L82 128Z"/>
+<path class="sa" d="M96 110V70M84 70H108"/>
+<path class="sg" stroke-width="2" d="M200 84V102M200 118V136M298 84V102M298 118V136"/>
+<path class="sg" d="M334 110H344"/>
+<path class="dg" d="M344 105L352 110L344 115Z"/>
+<rect class="sg fgt" x="354" y="90" width="102" height="40"/>
+<g font-size="14" text-anchor="middle">
+<text class="ta" x="96" y="58">Attention</text>
+<text class="tg" x="200" y="58">Imagination</text>
+<text class="tg" x="298" y="58">Verifier</text>
+<text class="t2" x="8" y="152" text-anchor="start">tokens</text>
+<text class="t2" x="104" y="152">throttle</text>
+<text class="t2" x="200" y="152">aim</text>
+<text class="t2" x="298" y="152">check</text>
+<text class="tg" x="405" y="115" font-size="13">intelligence</text>
+</g>
+<path class="sr" stroke-dasharray="3 4" d="M10 176H450"/>
+<text class="tg" x="230" y="204" font-size="16" text-anchor="middle">TCR = intelligence / tokens</text>
+</svg>

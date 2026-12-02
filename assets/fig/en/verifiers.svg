@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 428" role="img" aria-label="The two layers and five kinds of verifiers. The upper layer is the statement, written by people, deciding what to prove; the lower layer is the check, run by machines, testing whether the output meets the statement. Below, five kinds of verifiers ordered roughly by speed and cost, from fast and cheap to slow and costly: formal (Lean), execution (tests, compilers), model (model scoring), human (expert review, replication), reality (experiment, observation).">
+<title>The two layers of a verifier, and five kinds of verifiers ordered by speed and cost</title>
+<rect class="sa fat" x="10" y="10" width="400" height="44"/>
+<rect class="sg fgt" x="10" y="64" width="400" height="44"/>
+<g font-size="15">
+<text class="ta" x="24" y="38">statement · people write</text>
+<text class="t2" x="396" y="38" text-anchor="end">what to prove</text>
+<text class="tg" x="24" y="92">check · machines run</text>
+<text class="t2" x="396" y="92" text-anchor="end">meets it?</text>
+<text class="t3" x="10" y="146">five kinds, by speed and cost</text>
+<text class="t2" x="24" y="176">fast, cheap</text>
+<text x="60" y="211">formal</text>
+<text class="t2" x="176" y="211">Lean</text>
+<text x="60" y="251">execution</text>
+<text class="t2" x="176" y="251">tests / compilers</text>
+<text x="60" y="291">model</text>
+<text class="t2" x="176" y="291">model scoring</text>
+<text x="60" y="331">human</text>
+<text class="t2" x="176" y="331">experts / replication</text>
+<text x="60" y="371">reality</text>
+<text class="t2" x="176" y="371">experiment / observation</text>
+<text class="t2" x="24" y="418">slow, costly</text>
+</g>
+<path class="s" d="M40 188V392"/>
+<path class="d3" d="M35 392L40 400L45 392Z"/>
+<g class="dg">
+<circle cx="40" cy="206" r="4.5"/><circle cx="40" cy="246" r="4.5"/><circle cx="40" cy="286" r="4.5"/><circle cx="40" cy="326" r="4.5"/><circle cx="40" cy="366" r="4.5"/>
+</g>
+</svg>

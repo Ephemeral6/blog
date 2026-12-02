@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 380" role="img" aria-label="Two modes compared. Top: harness base, the human is the main actor and AI is a tool in the human's hands that makes the research pipeline run faster; the ceiling is the human. Bottom: agent base, the AI is the main actor and the human is the harness between the AI and the real world; the ceiling is set by ambition, imagination, and skill with AI.">
+<title>Harness base and agent base: who is the main actor, and what sets the ceiling</title>
+<text x="10" y="26" font-size="16"><tspan class="tg">harness base</tspan><tspan class="t2" font-size="15"> · human leads</tspan></text>
+<rect class="s" stroke-dasharray="4 3" x="10" y="56" width="86" height="40"/>
+<path class="s" d="M96 76H150"/>
+<rect class="sg fgt" stroke-width="2" x="150" y="52" width="80" height="48"/>
+<path class="sg" d="M230 76H288"/>
+<path class="dg" d="M288 71L296 76L288 81Z"/>
+<rect class="s" x="298" y="56" width="112" height="40"/>
+<g font-size="15" text-anchor="middle">
+<text class="t2" x="53" y="81">AI tools</text>
+<text class="tg" x="190" y="82" font-size="16">human</text>
+<text x="354" y="81">pipeline</text>
+<text class="t3" x="263" y="122">faster</text>
+</g>
+<text class="ta" x="10" y="148" font-size="15">ceiling = the human</text>
+<path class="sr" stroke-dasharray="3 4" d="M10 170H410"/>
+<text x="10" y="204" font-size="16"><tspan class="tg">agent base</tspan><tspan class="t2" font-size="15"> · AI leads</tspan></text>
+<rect class="sg fgt" stroke-width="2" x="10" y="226" width="120" height="80"/>
+<rect class="sa fat" x="172" y="218" width="68" height="96"/>
+<rect class="s" x="284" y="236" width="126" height="60"/>
+<path class="s" d="M140 266H162M250 266H274"/>
+<path class="d3" d="M140 261L132 266L140 271ZM162 261L170 266L162 271ZM250 261L242 266L250 271ZM274 261L282 266L274 271Z"/>
+<g font-size="15" text-anchor="middle">
+<text class="tg" x="70" y="262" font-size="16">AI</text>
+<text class="t2" x="70" y="286" font-size="14">reason/search</text>
+<text class="ta" x="206" y="272" font-size="16">human</text>
+<text class="ta" x="206" y="336">harness</text>
+<text x="347" y="271">real world</text>
+</g>
+<text class="ta" x="10" y="368" font-size="14">ceiling = ambition, imagination, skill with AI</text>
+</svg>

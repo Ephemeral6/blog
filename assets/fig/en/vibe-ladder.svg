@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 330" role="img" aria-label="The vibe ladder: three steps, each higher than the last. Vibe coding: people don't read the code; the verifier is tests. Vibe math: people don't read the proof; the verifier is Lean. Vibe science: people only ask, judge, and do the lab work; the verifier is experiment. The higher you go, the more verification costs.">
+<title>The vibe ladder: from vibe coding to vibe math to vibe science, verification costs more and more</title>
+<path class="s fb2" d="M10 270V230H140V160H270V90H410V270Z"/>
+<path class="sr" d="M140 230V270M270 160V270"/>
+<g font-size="15" text-anchor="middle">
+<text class="tg" x="75" y="194">vibe coding</text>
+<text x="75" y="216" font-size="14">code unread</text>
+<text class="ta" x="75" y="256" font-size="13">verifier: tests</text>
+<text class="tg" x="205" y="124">vibe math</text>
+<text x="205" y="146" font-size="14">proofs unread</text>
+<text class="ta" x="205" y="186" font-size="13">verifier: Lean</text>
+<text class="tg" x="340" y="34">vibe science</text>
+<text x="340" y="56" font-size="14">only ask, judge,</text>
+<text x="340" y="76" font-size="14">do the lab work</text>
+<text class="ta" x="340" y="116" font-size="13">verifier: lab</text>
+<text class="ta" x="210" y="320">verification costs more</text>
+</g>
+<path class="sa" d="M20 294H396"/>
+<path class="da" d="M396 289L404 294L396 299Z"/>
+</svg>
