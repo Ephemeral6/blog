@@ -11,8 +11,11 @@
 <meta property="og:description" content="潘冠成（Guancheng Pan）的个人主页与博客：AI Agent 与 AI for Science。">
 <meta property="og:url" content="https://ephemeral6.github.io/blog/">
 <link rel="canonical" href="https://ephemeral6.github.io/blog/">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#17181B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0D0A" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<link rel="alternate" type="application/json" href="posts.json" title="posts.json">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -20,7 +23,7 @@
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="./">潘冠成</a>
+    <a class="brand" href="index.html"><span class="brand-path" aria-hidden="true">~/</span>潘冠成</a>
     <nav class="nav" aria-label="主导航">
       <a href="index.html" class="active" aria-current="page">首页</a>
       <a href="blog.html">博客</a>
@@ -32,81 +35,79 @@
   </div>
 </header>
 <main>
-<section class="journal" id="hero">
+<section class="term" id="whoami">
   <div class="page" id="main" tabindex="-1">
-    <div class="hero-grid">
-      <div>
-        <h1 class="hero-name">潘冠成 <span class="hero-name-en" lang="en">Guancheng Pan</span></h1>
-        <div class="hero-bio">
-          <p>潘冠成，浙江大学学生，目前休学，在清华大学与 Yang Yuan 教授一起从事 AI Agent 研究。</p>
-          <p>研究方向是 AI for Science。是论文 <a href="https://arxiv.org/abs/2610.40503">Algebraic World Model: From Exploration to Proofs</a> 的第一作者。</p>
-          <p>曾获中国化学奥林匹克银牌。</p>
-        </div>
-      </div>
-      <aside class="aside">
-        <div class="avatar-frame avatar-placeholder" role="img" aria-label="头像占位">
-          <span class="todo">TODO：头像照片</span>
-        </div>
-        <div class="dock">
-          <a href="https://github.com/ephemeral6" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.17c-3.34.73-4.04-1.41-4.04-1.41-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-          </a>
-          <span class="dock-text todo">TODO：邮箱</span>
-          <span class="dock-text todo">TODO：Scholar / 社交链接</span>
-        </div>
-        <ul class="hero-aff">
-          <li><span><b>清华大学</b>AI Agent 研究（与 Yang Yuan 教授）</span></li>
-          <li><span><b>浙江大学</b>学生（休学中）</span></li>
+    <p class="cmd"><span class="ps1">~/guancheng</span> <span class="dollar" aria-hidden="true">$</span> whoami</p>
+    <div class="who">
+      <figure class="avatar">
+        <figcaption class="avatar-bar" aria-hidden="true"><span>avatar.jpg</span><span>1080×1080</span></figcaption>
+        <img src="assets/avatar.jpg" width="1080" height="1080" alt="潘冠成的头像">
+      </figure>
+      <div class="who-text">
+        <h1 class="who-name">潘冠成 <span class="who-en" lang="en">Guancheng Pan</span></h1>
+        <p class="who-id">AI Agent 与 AI for Science 研究者。</p>
+        <ul class="who-bio">
+          <li>代数世界模型 <a href="https://arxiv.org/abs/2610.40503" lang="en">Algebraic World Model: From Exploration to Proofs</a> 第一作者。</li>
+          <li>借助 AI 给出了 <a href="https://github.com/Ephemeral6/convex-nivat-star-configurations">Nivat 猜想凸形式的证明</a>，这是符号动力系统中最著名的公开问题之一。主定理已在 Lean 4 中形式化，论文尚未经过同行评审。</li>
+          <li>全国化学奥林匹克竞赛银牌。</li>
         </ul>
-      </aside>
+        <p class="who-links"><a href="https://github.com/ephemeral6" target="_blank" rel="noopener"><span class="lk" aria-hidden="true">gh</span>github.com/ephemeral6</a><a href="mailto:3250101086@zju.edu.cn"><span class="lk" aria-hidden="true">@</span>3250101086@zju.edu.cn</a></p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="journal" id="blog">
+<section class="term" id="posts">
   <div class="page">
-    <div class="sec-head">
-      <h2 class="sec-title">博客</h2>
-      <a class="sec-more" href="blog.html">全部文章</a>
-    </div>
+    <h2 class="cmd"><span class="ps1">~/guancheng</span> <span class="dollar" aria-hidden="true">$</span> ls posts/ <span class="sec-label">文章</span></h2>
+    <p class="total">total 0</p>
     <p class="empty">还没有已发布的文章。</p>
+    <p class="more"><a href="blog.html"><span aria-hidden="true">→ </span>全部文章</a></p>
   </div>
 </section>
 
-<section class="journal" id="publications">
+<section class="term" id="papers">
   <div class="page">
-    <div class="sec-head">
-      <h2 class="sec-title">论文</h2>
-    </div>
-    <ul class="pub-list">
-      <li>
-        <a class="pub-title" href="https://arxiv.org/abs/2610.40503" lang="en">Algebraic World Model: From Exploration to Proofs</a>
-        <div class="pub-authors" lang="en"><b>Guancheng Pan</b>, Qixin Tan, Yang Yuan, Andrew Chi-Chih Yao</div>
-        <div class="pub-venue"><span lang="en">arXiv 2610.40503</span><a class="pill" href="https://arxiv.org/abs/2610.40503">arXiv</a></div>
+    <h2 class="cmd"><span class="ps1">~/guancheng</span> <span class="dollar" aria-hidden="true">$</span> cat papers.bib <span class="sec-label">论文</span></h2>
+    <ul class="bib">
+      <li class="bib-entry">
+        <span class="bib-type" aria-hidden="true">@misc{pan2026algebraic,</span>
+        <a class="bib-title" href="https://arxiv.org/abs/2610.40503" lang="en">Algebraic World Model: From Exploration to Proofs</a>
+        <div class="bib-authors" lang="en"><b>Guancheng Pan</b>, Qixin Tan, Yang Yuan, Andrew Chi-Chih Yao</div>
+        <div class="bib-venue"><span lang="en">arXiv 2610.40503</span><a class="tag-link" href="https://arxiv.org/abs/2610.40503">[arXiv]</a></div>
+        <details class="bib-raw">
+          <summary>[bibtex]</summary>
+<pre lang="en">@misc{pan2026algebraic,
+  title         = {Algebraic World Model: From Exploration to Proofs},
+  author        = {Guancheng Pan and Qixin Tan and Yang Yuan and Andrew Chi-Chih Yao},
+  year          = {2026},
+  eprint        = {2610.40503},
+  archivePrefix = {arXiv}
+}</pre>
+        </details>
+        <span class="bib-type" aria-hidden="true">}</span>
       </li>
     </ul>
   </div>
 </section>
 
-<section class="journal" id="news">
+<section class="term term-end" aria-hidden="true">
   <div class="page">
-    <div class="sec-head">
-      <h2 class="sec-title">动态</h2>
-    </div>
-    <ul class="log">
-      <li><span class="date todo">TODO</span><span class="todo">TODO：在 src/home.html 里添加动态，每条一行：日期 + 一句话。</span></li>
-    </ul>
+    <p class="cmd"><span class="ps1">~/guancheng</span> <span class="dollar">$</span> <span class="cursor"></span></p>
   </div>
 </section>
 
 </main>
 <footer class="foot">
   <div class="foot-inner">
-    <div>
-      <div class="foot-brand">潘冠成 <span lang="en">Guancheng Pan</span></div>
-      <div class="foot-links"><span class="todo">TODO：邮箱</span><a href="https://github.com/ephemeral6" target="_blank" rel="noopener">GitHub · ephemeral6</a></div>
+    <div class="foot-who">潘冠成 <span lang="en">Guancheng Pan</span></div>
+    <div class="foot-links">
+      <a href="https://github.com/ephemeral6" target="_blank" rel="noopener">github</a>
+      <a href="mailto:3250101086@zju.edu.cn">email</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="posts.json">posts.json</a>
     </div>
-    <div class="foot-meta">© 2026 潘冠成</div>
+    <div class="foot-meta"><span>build 2026-12-02</span><span>python tools/build.py</span><span>stdlib only</span><span>© 2026</span></div>
   </div>
 </footer>
 <script src="assets/site.js"></script>

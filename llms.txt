@@ -1,0 +1,15 @@
+# 潘冠成 Guancheng Pan
+
+> 潘冠成（Guancheng Pan）的个人主页与博客：AI Agent 与 AI for Science。
+
+本站是纯静态页面。每篇已发布文章都有同名的 Markdown 原文（把 .html 换成 .md），元数据见 posts.json。字符数按正文非空白字符计，不是 token 数。
+
+## Posts
+
+- 暂无已发布的文章。
+
+## Optional
+
+- [posts.json](https://ephemeral6.github.io/blog/posts.json): 已发布文章的元数据
+- [首页](https://ephemeral6.github.io/blog/index.html)
+- [GitHub](https://github.com/ephemeral6)

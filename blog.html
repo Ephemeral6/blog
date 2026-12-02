@@ -11,8 +11,11 @@
 <meta property="og:description" content="潘冠成（Guancheng Pan）的个人主页与博客：AI Agent 与 AI for Science。">
 <meta property="og:url" content="https://ephemeral6.github.io/blog/blog.html">
 <link rel="canonical" href="https://ephemeral6.github.io/blog/blog.html">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#17181B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0D0A" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<link rel="alternate" type="application/json" href="posts.json" title="posts.json">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -20,7 +23,7 @@
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="./">潘冠成</a>
+    <a class="brand" href="index.html"><span class="brand-path" aria-hidden="true">~/</span>潘冠成</a>
     <nav class="nav" aria-label="主导航">
       <a href="index.html">首页</a>
       <a href="blog.html" class="active" aria-current="page">博客</a>
@@ -34,12 +37,14 @@
 <main>
 <section class="page-hero">
   <div class="page" id="main" tabindex="-1">
+    <p class="cmd"><span class="ps1">~/guancheng</span> <span class="dollar" aria-hidden="true">$</span> ls -l posts/</p>
     <h1>博客</h1>
-    <p class="lede"><span class="todo">TODO：一句话介绍这个博客写什么。</span></p>
+    <p class="lede">关于 AI agent、AI for Science，以及怎样把 token 变成智能。</p>
   </div>
 </section>
-<section class="journal">
+<section class="term">
   <div class="page">
+    <p class="total">total 0</p>
     <div class="post-list">
       <p class="empty">还没有已发布的文章。</p>
     </div>
@@ -48,11 +53,14 @@
 </main>
 <footer class="foot">
   <div class="foot-inner">
-    <div>
-      <div class="foot-brand">潘冠成 <span lang="en">Guancheng Pan</span></div>
-      <div class="foot-links"><span class="todo">TODO：邮箱</span><a href="https://github.com/ephemeral6" target="_blank" rel="noopener">GitHub · ephemeral6</a></div>
+    <div class="foot-who">潘冠成 <span lang="en">Guancheng Pan</span></div>
+    <div class="foot-links">
+      <a href="https://github.com/ephemeral6" target="_blank" rel="noopener">github</a>
+      <a href="mailto:3250101086@zju.edu.cn">email</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="posts.json">posts.json</a>
     </div>
-    <div class="foot-meta">© 2026 潘冠成</div>
+    <div class="foot-meta"><span>build 2026-12-02</span><span>python tools/build.py</span><span>stdlib only</span><span>© 2026</span></div>
   </div>
 </footer>
 <script src="assets/site.js"></script>
