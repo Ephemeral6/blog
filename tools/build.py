@@ -23,6 +23,10 @@ IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
 CJK_PER_MIN = 450
 WORDS_PER_MIN = 220
 LANG_LABELS = {"zh": "中文", "en": "English"}
+SUB_TEXT = {
+    "zh": '有新文章时想收到通知，可以用 RSS 阅读器订阅 <a href="../feed.xml">feed.xml</a>。',
+    "en": 'To hear about new posts, subscribe to <a href="../feed.xml">feed.xml</a> in an RSS reader. Posts go out in Chinese; each has an English version.',
+}
 
 
 def load_config():
@@ -279,6 +283,7 @@ def page(cfg, *, title, body, active, base, description=None, noindex=False, can
     <div class="foot-links">
       <a href="https://github.com/{cfg['github_handle']}" target="_blank" rel="noopener">github</a>
       <a href="mailto:3250101086@zju.edu.cn">email</a>
+      <a href="{base}feed.xml">rss</a>
       <a href="{base}llms.txt">llms.txt</a>
       <a href="{base}posts.json">posts.json</a>
     </div>
@@ -345,6 +350,10 @@ def render_post(cfg, post):
 <article class="ar-main article" lang="{html.escape(post['lang'])}" data-chars="{post['chars']}">
 {post['content']}
 </article>
+<section class="sub" aria-label="订阅">
+  <p class="sub-cmd"><span aria-hidden="true">$ </span>subscribe</p>
+  <p>{SUB_TEXT.get(post['lang'], SUB_TEXT['zh'])}</p>
+</section>
 <footer class="ar-end"><span class="eof" aria-hidden="true">EOF</span><a href="../blog.html"><span aria-hidden="true">$ </span>cd ../blog</a></footer>
 </div>"""
     tail = f"""

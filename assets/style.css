@@ -426,7 +426,7 @@ time, .fm, .post-meta, .ls-meta, .ctx { font-variant-numeric: tabular-nums; }
     grid-template-columns: 220px minmax(0, 1fr);
     column-gap: 56px;
   }
-  .ar-head, .ar-main, .ar-end { grid-column: 2; }
+  .ar-head, .ar-main, .sub, .ar-end { grid-column: 2; }
   .ar-toc {
     grid-column: 1; grid-row: 2 / span 2;
     position: sticky; top: 24px; align-self: start;
@@ -539,6 +539,18 @@ time, .fm, .post-meta, .ls-meta, .ctx { font-variant-numeric: tabular-nums; }
   font-family: var(--font-mono); font-size: 13px;
 }
 .eof { color: var(--ink-3); letter-spacing: 0.2em; }
+.sub {
+  align-self: start;
+  max-width: calc(38 * 17px);
+  margin-top: 40px;
+  padding: 12px 14px;
+  border: 1px solid var(--green-line);
+  background: var(--green-tint);
+  font-size: 15px;
+}
+.sub p { margin: 0; }
+.sub-cmd { font-family: var(--font-mono); font-size: 13px; color: var(--green); margin-bottom: 6px !important; }
+.sub a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 .ar-end a { color: var(--green); }
 .ar-end a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
