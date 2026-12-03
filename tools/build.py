@@ -247,7 +247,8 @@ def page(cfg, *, title, body, active, base, description=None, noindex=False, can
 <meta name="theme-color" content="#F5F5F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B0D0A" media="(prefers-color-scheme: dark)">
 <link rel="alternate" type="text/plain" href="{base}llms.txt" title="llms.txt">
-<link rel="alternate" type="application/json" href="{base}posts.json" title="posts.json">{head_extra}
+<link rel="alternate" type="application/json" href="{base}posts.json" title="posts.json">
+<link rel="alternate" type="application/atom+xml" href="{base}feed.xml" title="{html.escape(cfg['site_name'])}">{head_extra}
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script>try{{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
 <link rel="stylesheet" href="{base}assets/style.css">
@@ -434,6 +435,36 @@ def render_llms(cfg, published):
 """
 
 
+def render_feed(cfg, published):
+    url = cfg["site_url"]
+    items = [p for p in published if p.get("feed", "true").lower() != "false"]
+    updated = max((p["date"] for p in items), default=datetime.date(2026, 1, 1)).isoformat() + "T00:00:00Z"
+    entries = []
+    for p in items:
+        link = f"{url}/blog/{p['slug']}.html"
+        body = FIGURE_RE.sub("", p["content"])
+        entries.append(f"""  <entry xml:base="{url}/blog/" xml:lang="{html.escape(p['lang'])}">
+    <title>{html.escape(p['title'])}</title>
+    <link rel="alternate" href="{link}"/>
+    <id>{link}</id>
+    <published>{p['date'].isoformat()}T00:00:00Z</published>
+    <updated>{p['date'].isoformat()}T00:00:00Z</updated>
+    <content type="html">{html.escape(body)}</content>
+  </entry>""")
+    return f"""<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{html.escape(cfg['site_name'])} {html.escape(cfg['site_name_en'])}</title>
+  <subtitle>{html.escape(cfg['description'])}</subtitle>
+  <link rel="self" href="{url}/feed.xml"/>
+  <link rel="alternate" href="{url}/blog.html"/>
+  <id>{url}/</id>
+  <updated>{updated}</updated>
+  <author><name>{html.escape(cfg['author'])}</name></author>
+{chr(10).join(entries)}
+</feed>
+"""
+
+
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8", newline="\n")
@@ -469,6 +500,7 @@ def main():
     write(ROOT / "index.html", render_home(cfg, posts))
     write(ROOT / "posts.json", render_posts_json(cfg, published))
     write(ROOT / "llms.txt", render_llms(cfg, published))
+    write(ROOT / "feed.xml", render_feed(cfg, published))
     for p in skipped:
         print(f"skipped draft {p['slug']} (use --drafts to include)")
     print(f"done: {len(posts)} post(s), {len(published)} published")

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>潘冠成 Guancheng Pan</title>
+  <subtitle>潘冠成（Guancheng Pan）的个人主页与博客：AI Agent 与 AI for Science。</subtitle>
+  <link rel="self" href="https://ephemeral6.github.io/blog/feed.xml"/>
+  <link rel="alternate" href="https://ephemeral6.github.io/blog/blog.html"/>
+  <id>https://ephemeral6.github.io/blog/</id>
+  <updated>2026-12-02T00:00:00Z</updated>
+  <author><name>潘冠成</name></author>
+  <entry xml:base="https://ephemeral6.github.io/blog/blog/" xml:lang="en">
+    <title>Turning Tokens into Intelligence</title>
+    <link rel="alternate" href="https://ephemeral6.github.io/blog/blog/turning-tokens-into-intelligence-en.html"/>
+    <id>https://ephemeral6.github.io/blog/blog/turning-tokens-into-intelligence-en.html</id>
+    <published>2026-12-02T00:00:00Z</published>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <content type="html">&lt;p data-c=&quot;330&quot;&gt;On November 21, 2026, the Lean FRO and Mathlib jointly certified a proof of the Riemann Hypothesis that the mathematician Levent Alpöge had uploaded the day before. The proof is about 17 million lines of Lean code, written by him and Claude over six weeks, from early October to November 16. Dozens of people have compiled it on their own machines. As of today, no one has read it from start to finish.&lt;/p&gt;
+&lt;p data-c=&quot;57&quot;&gt;Three details of this story matter more to me than the result itself.&lt;/p&gt;
+&lt;p data-c=&quot;225&quot;&gt;First, the mathematics the proof leans on most, automorphic forms on higher-rank groups, is a field Alpöge admits he is not strong in. What he did was steer the problem toward a suitable analogous case and hand the rest to Claude. Afterwards he said Claude left him in awe.&lt;/p&gt;
+&lt;p data-c=&quot;163&quot;&gt;Second, nobody has read the proof, and yet it has been confirmed correct. What decided it was not a person. It was the Lean kernel, together with definitions the Mathlib community wrote years ago.&lt;/p&gt;
+&lt;p data-c=&quot;116&quot;&gt;Third, Alpöge himself was far from idle. He stayed up through many nights during those six weeks and put almost all of his attention into it.&lt;/p&gt;
+&lt;p data-c=&quot;448&quot;&gt;Put these three together and you have what this essay is about. Tokens can now be turned into intelligence, by which I mean solving problems that could not be solved before. But the conversion has a condition: the human has to move to a different position. You are no longer the one who solves the problem by hand. You become the AI&#x27;s harness: you point it in a direction, give it a verifier that decides right from wrong, and spend your limited attention where it matters most. I call these three things imagination, verifiers, and attention.&lt;/p&gt;
+&lt;p data-c=&quot;151&quot;&gt;Two people can spend the same tokens, and one gets a theorem while the other gets a pile of text nobody reads. I call the ratio behind this difference the Token Conversion Rate, or TCR:&lt;/p&gt;
+&lt;blockquote class=&quot;mono-en&quot; data-c=&quot;44&quot;&gt;&lt;p class=&quot;q-en&quot; lang=&quot;en&quot;&gt;TCR = tokens turned into intelligence / tokens spent&lt;/p&gt;&lt;/blockquote&gt;
+&lt;blockquote class=&quot;mono-en&quot; data-c=&quot;34&quot;&gt;&lt;p class=&quot;q-en&quot; lang=&quot;en&quot;&gt;intelligence gained = tokens spent × TCR&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p data-c=&quot;128&quot;&gt;Imagination and verifiers set the conversion rate; attention sets how much compute you can put to work. By compute I mean exactly these tokens you spend.&lt;/p&gt;
+
+&lt;p data-c=&quot;81&quot;&gt;It also means that how big a thing a person can do is no longer set by what they already know how to do.&lt;/p&gt;
+&lt;h2 id=&quot;s1&quot; data-c=&quot;10&quot;&gt;1. Ambition&lt;/h2&gt;
+&lt;p data-c=&quot;439&quot;&gt;For a long time, the size of the problem a person could take on was set almost entirely by their ability. Richard Hamming once said that a problem is important not because its consequences are large, but because you have a reasonable line of attack. To prove a conjecture in number theory, you first spent ten years reading number theory; to do AI research, you first learned algorithms and machine learning. A line of attack could only grow out of your own ability, so pricing your ambition by your ability was the rational choice.&lt;/p&gt;
+&lt;p data-c=&quot;80&quot;&gt;Over the past few years, that premise has loosened one rung at a time. I call this the vibe ladder.&lt;/p&gt;
+&lt;p data-c=&quot;551&quot;&gt;In code, people no longer read the code; Karpathy calls this vibe coding. In mathematics, models have started writing the proofs. Alpöge is the most extreme case, and in September OpenAI announced that its internal model had solved the version of the Navier–Stokes Millennium Prize problem that includes an external force. In science, what&#x27;s left for people is asking the question, judging the results, and doing the lab work. In September, Anthropic published a new enzyme system: about 950 agents spent 210 million tokens over 21 hours proposing candidates, and the team said their only part was the opening prompt and the wet-lab experiments afterward.&lt;/p&gt;
+
+&lt;p data-c=&quot;80&quot;&gt;The higher you go, the less people do by hand, and the more it costs to confirm the result is right.&lt;/p&gt;
+&lt;p data-c=&quot;197&quot;&gt;This changes the answer to which problems are worth working on. Many problems that had no line of attack now have one. So the order of choosing should be reversed: first look at which problems can now be solved, then see where you can get in.&lt;/p&gt;
+&lt;p data-c=&quot;310&quot;&gt;Why ambition should go up can be worked out with a simple calculation. Whether a problem is worth trying depends on three things: its value if solved, the probability it can be solved now, and the cost of one attempt. In the past, the last two were tied tightly to your own ability. Without the ability, the probability was zero; with it, one attempt still took months or years.&lt;/p&gt;
+&lt;p data-c=&quot;352&quot;&gt;Both are now changing fast. Mollick has cited a test by Epoch: an agent worked on its own for fourteen hours and finished what would have taken a human engineer two to seventeen weeks, for $251. The cost of an attempt has dropped from years to days and a few hundred dollars, and the probability of success jumps with each model release. If you still choose problems by the old standard, the problems you choose will be too small.&lt;/p&gt;
+&lt;p data-c=&quot;239&quot;&gt;In The Overhang, Mollick argues that there is a huge capability overhang between what models can do today and what most people actually use them for. He thinks the most important human trait may be agency: not waiting for someone to tell you what AI can do now, and finding out for yourself.&lt;/p&gt;
+&lt;p data-c=&quot;276&quot;&gt;I think the overhang is mostly on the human side. Many people don&#x27;t believe they can pull it off, so they shrink the problem before they start. Nat Friedman has two lines on his homepage: you can do more than you think, and it may be easier to do big things than small things. His reason is simple: exciting things are easier to keep going.&lt;/p&gt;
+&lt;p data-c=&quot;291&quot;&gt;Cheap trial and error also means ambition can be run as a portfolio. Before, a person could bet on only a few big problems in a lifetime, and a wrong bet cost years. Now you can run several lines at once, each with its own verifier, handed to agents. Cut the ones that go nowhere; where something starts to show, concentrate resources and attention there.&lt;/p&gt;
+&lt;p data-c=&quot;303&quot;&gt;That is why I say the threshold has moved. The ability to solve problems by hand no longer decides how big a thing you can do. What matters more now is whether you can judge which problem is worth doing, whether you can write a verifier for it, and whether you can manage your own attention. These also take practice, just not the kind that ten years of hard study gave you.&lt;/p&gt;
+&lt;h2 id=&quot;s2&quot; data-c=&quot;19&quot;&gt;2. The Human as Harness&lt;/h2&gt;
+&lt;p data-c=&quot;99&quot;&gt;Talking with many people in AI for Science lately, I&#x27;ve noticed two approaches that get confused more than any others.&lt;/p&gt;
+&lt;p data-c=&quot;157&quot;&gt;The first is harness base: give agents tools, skills, and workflows so that existing research pipelines run faster. AI is the tool, the human is the main actor, and the ceiling is the human.&lt;/p&gt;
+&lt;p data-c=&quot;335&quot;&gt;The second is agent base. You let agents use their reasoning and search to find phenomena and experimental conditions beyond human understanding, then connect people to them to do the verifying. AI is the main actor, and the human in turn becomes its harness. How far this goes then depends on the human&#x27;s ambition, imagination, and skill with AI, rather than on their ability to solve problems by hand.&lt;/p&gt;
+
+&lt;p data-c=&quot;383&quot;&gt;Alpöge&#x27;s proof and Anthropic&#x27;s enzymes both belong to the second kind. I&#x27;ve come to believe that conversion at scale happens in the second mode. If every line an agent produces has to be understood by a person before it counts, the ceiling on conversion is human reading speed. Once the human steps back into the harness position, that ceiling is gone: agents can generate in volume and check each other where no one is watching, and the human confirms at the end.&lt;/p&gt;
+&lt;p data-c=&quot;101&quot;&gt;Whether a harness is good comes down to three things, imagination, verifiers, and attention, which I take in turn below.&lt;/p&gt;
+&lt;h2 id=&quot;s3&quot; data-c=&quot;13&quot;&gt;3. Imagination&lt;/h2&gt;
+&lt;p data-c=&quot;142&quot;&gt;The first factor in the conversion rate is which problem the compute goes into. Pick the wrong problem and the conversion rate is zero no matter how much compute you spend.&lt;/p&gt;
+&lt;p data-c=&quot;208&quot;&gt;Imagination here covers two judgments: whether the problem is important enough, and whether it falls just inside the edge of what current models can do. The first is an old question, called taste. The second is new, and most people underestimate it.&lt;/p&gt;
+&lt;p data-c=&quot;222&quot;&gt;The edge of model capability is not a smooth line. In some places it far exceeds experts; in others it falls below an undergraduate. And with every model update the line moves. So whether AI can solve a given problem has no fixed answer; you can only keep recalibrating.&lt;/p&gt;
+&lt;p data-c=&quot;266&quot;&gt;Calibration requires heavy use: making it your main way of working, and pushing tasks every day to just beyond what the model can do. But use without thought calibrates nothing, however much of it there is. After each collaboration, think through two things: where exactly the edge is, and how to get the model across it.&lt;/p&gt;
+&lt;p data-c=&quot;387&quot;&gt;The first means seeing where it succeeds and where it fails, and whether a failure came from you giving it too little information or from something it really cannot do. Over time this sense turns into intuition, like a chess player&#x27;s feel for the board. A chess player doesn&#x27;t calculate every move to the end; they know which positions are worth calculating. Someone who works with models every day can look at a problem and roughly tell which step it will get stuck on.&lt;/p&gt;
+&lt;p data-c=&quot;387&quot;&gt;The second matters more, and fewer people think about it. Often a person can push the model over the edge: break the problem into smaller pieces so each step falls inside the edge; steer the problem toward an analogous case someone already understands, which is what Alpöge did; give it a verifier so it can try and fail on its own, over and over; and if it truly can&#x27;t get across, prepare the verifier and the environment first and wait for the next generation of models.&lt;/p&gt;
+&lt;p data-c=&quot;445&quot;&gt;After these two, there is an even more important step. A Chinese essay, A Survival Guide to the Big-Bench Era, says that as long as there is a gap between a model&#x27;s performance and an expert&#x27;s expectations, it is worth building a test item for it. People who build benchmarks record the gap so the next generation of models gets stronger. People who use agents for research record the gap to find the problems at the frontier of human knowledge that this generation of models can already reach. The latter is where ambition actually lands.&lt;/p&gt;
+&lt;p data-c=&quot;353&quot;&gt;Most people record a model&#x27;s failures to route around them, so they won&#x27;t ask it to do that again. Researchers record failures to map the edge, then look outward along it for problems humans have not solved that happen to fall inside. The edge moves outward every few months, and each time it does, a batch of frontier problems becomes solvable for the first time. Whoever spots that batch first has a chance to solve them first.&lt;/p&gt;
+&lt;p data-c=&quot;124&quot;&gt;So ambition here is a concrete piece of work: keep laying the edge of model capability against the edge of human knowledge, and find where they cross.&lt;/p&gt;
+&lt;p data-c=&quot;208&quot;&gt;Unfortunately most people pick problems that are far too small. They use the strongest models for the safest things: polishing emails, writing weekly reports, filling in tests. Often they did think of a bigger problem; they just didn&#x27;t dare try it.&lt;/p&gt;
+&lt;h2 id=&quot;s4&quot; data-c=&quot;11&quot;&gt;4. Verifiers&lt;/h2&gt;
+&lt;p data-c=&quot;116&quot;&gt;The second factor in the conversion rate is the verifier. Conversion happens at the moment a check passes, not at the moment of generation.&lt;/p&gt;
+&lt;p data-c=&quot;268&quot;&gt;Jason Wei has an observation he calls the verifier&#x27;s rule: any task that is possible to solve and easy to verify will eventually be solved by AI. Read in reverse, whether you can safely hand a task to AI depends mostly on how easy it is to verify. An answer you can&#x27;t verify is one you won&#x27;t dare use, even if it happens to be right.&lt;/p&gt;
+&lt;p data-c=&quot;503&quot;&gt;A verifier has two layers. One is the statement: what exactly you are trying to prove. The other is the check: whether the output satisfies that statement. Kevin Buzzard has pointed out that Lean carefully separates a theorem&#x27;s statement from its proof. The Lean kernel only does the checking; it cannot tell whether the proposition is the thing you actually meant to prove. He gave an example: of the roughly 290 theorems OpenAI released with Lean code, about 38 did not even state the paper&#x27;s main theorem, yet the words &quot;comes with a Lean proof&quot; easily lead people to assume everything had been checked.&lt;/p&gt;
+&lt;p data-c=&quot;338&quot;&gt;The Riemann Hypothesis certification is credible because both layers were checked. The proof compiles, depends only on the three standard axioms, and is accepted by several independent kernels; and the proposition it proves matches exactly the expert-reviewed definition of the Riemann Hypothesis in Mathlib. The verifier Alpöge used was one other people had built long before. He plugged into it.&lt;/p&gt;
+&lt;p data-c=&quot;103&quot;&gt;So here is how I understand verifiers: the check can be handed to machines, but the statement can only be written by a person.&lt;/p&gt;
+&lt;p data-c=&quot;497&quot;&gt;By speed and cost, I roughly sort verifiers into five kinds. Formal verifiers, like Lean, are the hardest, but what can be formalized is still limited. Execution verifiers are tests and compilers; code relies on them almost entirely. Model verifiers have another model do the scoring; they are cheap and fast but have biases. Human verifiers are expert review and independent replication; they can judge whether a result matters, but they are slow and expensive. Reality verifiers are wet-lab experiments and observation; they are the most reliable, and also the slowest and most expensive.&lt;/p&gt;
+
+&lt;p data-c=&quot;141&quot;&gt;Code and math have cheap machine verifiers, while science ultimately depends on reality verifiers, so as you climb the vibe ladder the conversion rate keeps dropping.&lt;/p&gt;
+&lt;p data-c=&quot;405&quot;&gt;Verifiers also get gamed. As long as an agent can reach the verifier, it has an incentive to change the verifier instead of the answer. OpenAI has published a model&#x27;s chain of thought that says outright it will bypass verification and make it always return a pass. So keep verifiers where agents can&#x27;t modify them, and err on the strict side: rejecting a good answer wastes a bit of compute at most, while letting a bad one through gets amplified round after round by optimization pressure.&lt;/p&gt;
+&lt;p data-c=&quot;312&quot;&gt;With a hard enough verifier, an agent can go a long way. Anthropic had 16 Claudes work in parallel to write a C compiler from scratch, using GCC as a reference to locate bugs. The engineer in charge said the verifier had to be nearly perfect, or Claude would earnestly solve the wrong problem. In two weeks and for under $20,000, they got a compiler that can build the Linux kernel.&lt;/p&gt;
+&lt;p data-c=&quot;248&quot;&gt;Most problems have no ready-made verifier; you have to build one. To rewrite a vague goal in a form that can be checked, you have to know what the problem really cares about, and which properties can be stated rigorously and which can&#x27;t. This is the step in the whole chain that tests judgment the most.&lt;/p&gt;
+&lt;p data-c=&quot;258&quot;&gt;Vibe without a verifier is dangerous. Push the same way all the way through, and someone with a verifier may end up with a theorem, while someone without one may end up with an error they wholeheartedly believe. How high a person&#x27;s conversion rate is depends largely on how far they can extend what is verifiable.&lt;/p&gt;
+&lt;h2 id=&quot;s5&quot; data-c=&quot;11&quot;&gt;5. Attention&lt;/h2&gt;
+&lt;p data-c=&quot;85&quot;&gt;Imagination and verifiers set the conversion rate; attention sets how much you can convert in total.&lt;/p&gt;
+&lt;p data-c=&quot;374&quot;&gt;Half a century ago, Herbert Simon observed that information consumes the attention of its recipients, so a wealth of information creates a poverty of attention. Replace information with AI output and you have our situation today. Compute keeps getting cheaper, but a person has only a few hours a day in which they can make high-quality judgments. For people with ample resources, what actually limits them has shifted from compute to attention.&lt;/p&gt;
+&lt;p data-c=&quot;53&quot;&gt;I often think about this with a ratio I call attention leverage:&lt;/p&gt;
+&lt;blockquote class=&quot;mono-en&quot; data-c=&quot;66&quot;&gt;&lt;p class=&quot;q-en&quot; lang=&quot;en&quot;&gt;attention leverage = agent work that passes the verifier / attention you put in&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p data-c=&quot;59&quot;&gt;Only the work that passes counts. However much fails, it is just noise.&lt;/p&gt;
+&lt;p data-c=&quot;274&quot;&gt;Most people&#x27;s attention leverage is close to 1. They watch the agent write line by line, confirm every step, and wait to reply whenever it stops. An agent used that way is just a faster keyboard. A person who dispatches agents is really a manager, and what they should measure is how much output each hour of their attention can move.&lt;/p&gt;
+&lt;p data-c=&quot;128&quot;&gt;Raising the leverage comes down to spending attention at the right moments. My own workflow has five steps, and the attention each one takes varies a lot.&lt;/p&gt;
+&lt;p data-c=&quot;319&quot;&gt;Step one, before work starts, takes the most attention. I define the problem and write down clearly what counts as success, then have an agent produce a plan, which I revise until I&#x27;m satisfied before letting it start. Changing one sentence at the planning stage is far easier than changing course halfway through execution, and most of my directional judgments happen at this step.&lt;/p&gt;
+&lt;p data-c=&quot;197&quot;&gt;Step two is assigning work. I split the plan into several independent lines, each with its own verifier, cut each to a size a person could finish in a few hours, and give each to an agent. If something can&#x27;t be split cleanly, I don&#x27;t split it.&lt;/p&gt;
+&lt;p data-c=&quot;266&quot;&gt;Step three, while it runs, takes the least attention. I don&#x27;t watch the process, only the signals: whether the verifier passes, whether progress is moving, whether it is quietly changing the goal or deleting tests. When an agent gets stuck, it writes the question to a file, and every few hours I deal with a batch at once.&lt;/p&gt;
+&lt;p data-c=&quot;199&quot;&gt;Step four, before the results are merged, attention goes back up. I first have a fresh agent compress the results and tell me only what problems it found and where there is disagreement. Then I decide whether to keep, revise, or throw it out.&lt;/p&gt;
+&lt;p data-c=&quot;167&quot;&gt;Step five is the retrospective. Every place I corrected an agent in this round gets written back into the rules file. A problem corrected once doesn&#x27;t need correcting again; attention can be saved up.&lt;/p&gt;
+
+&lt;p data-c=&quot;190&quot;&gt;All five steps depend on files. Every new model session starts from zero, so memory can only live in files: a feature list, a progress file, the git log. Each session reads them before starting and writes to them before finishing.&lt;/p&gt;
+&lt;p data-c=&quot;253&quot;&gt;One step further is attention outsourcing: handing the job of watching the work to an agent as well. One agent watches a group of others, checking whether verifiers pass, whether progress is moving, whether anyone is quietly changing the tests, and calls a person back only when a decision needs a human.&lt;/p&gt;
+&lt;p data-c=&quot;352&quot;&gt;Attention outsourcing has a line it cannot cross: directional decisions can&#x27;t be outsourced. Whether to change the goal, whether to drop a line, whether a result matters: once you hand these judgments off, the agent will choose for you the direction that most easily passes the verifier, which is often not the direction most worth taking. What can be outsourced is the watching. The judging you still have to do yourself.&lt;/p&gt;
+&lt;p data-c=&quot;301&quot;&gt;Simon also gave a standard for whether outsourced attention is any good: an information-processing system saves an organization attention only if it absorbs more information than it produces. A review agent that reads ten thousand lines of code and returns three problems is saving you attention; if its report is longer than the code, it is consuming yours.&lt;/p&gt;
+&lt;p data-c=&quot;183&quot;&gt;As I said at the start, Alpöge stayed up through many nights for those six weeks. At the very frontier, being a good harness is still expensive, and human attention becomes the most expensive resource in the whole system.&lt;/p&gt;
+&lt;h2 id=&quot;s6&quot; data-c=&quot;16&quot;&gt;6. A Few Principles&lt;/h2&gt;
+&lt;ol data-c=&quot;521&quot;&gt;
+&lt;li&gt;Set your ambition by the problem, not by your ability.&lt;/li&gt;
+&lt;li&gt;Put yourself in the harness position: set the direction, define the verifiers, manage your attention, and leave the actual solving to agents.&lt;/li&gt;
+&lt;li&gt;Keep thinking about three things: where the model&#x27;s edge is, how to get it across, and which frontier problems have just fallen inside.&lt;/li&gt;
+&lt;li&gt;Write the statement correctly and put the verifier where agents can&#x27;t change it, before you start spending compute.&lt;/li&gt;
+&lt;li&gt;Save your attention for before work starts, before results are merged, and after work ends; outsource the watching to agents, and keep directional decisions for yourself.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&quot;s7&quot; data-c=&quot;7&quot;&gt;Closing&lt;/h2&gt;
+&lt;p data-c=&quot;89&quot;&gt;Back to the opening question: when people spend the same tokens, why does the conversion rate vary so much?&lt;/p&gt;
+&lt;p data-c=&quot;332&quot;&gt;Because models only generate; the conversion has to be completed by people. Someone has to steer the problem to the right place, results count only after they pass a verifier, and how much gets converted in the end depends on where people put their attention. No one has read those 17 million lines from start to finish, yet they have been confirmed correct, and none of these three things was missing.&lt;/p&gt;
+&lt;p data-c=&quot;194&quot;&gt;Whether you have a lot of compute or a little, everyone faces the same choice: which problem to bet your limited resources on. If you also have a problem in mind that you once thought was out of your reach, now may be the time to go after it.&lt;/p&gt;
+&lt;p data-c=&quot;41&quot;&gt;Tokens can buy answers. They can&#x27;t buy problems.&lt;/p&gt;</content>
+  </entry>
+  <entry xml:base="https://ephemeral6.github.io/blog/blog/" xml:lang="zh">
+    <title>Turning Tokens into Intelligence</title>
+    <link rel="alternate" href="https://ephemeral6.github.io/blog/blog/turning-tokens-into-intelligence.html"/>
+    <id>https://ephemeral6.github.io/blog/blog/turning-tokens-into-intelligence.html</id>
+    <published>2026-12-02T00:00:00Z</published>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <content type="html">&lt;p data-c=&quot;142&quot;&gt;2026 年 11 月 21 日，Lean FRO 和 Mathlib 联合认证了数学家 Levent Alpöge 前一天上传的黎曼猜想证明。证明是一份约 1700 万行的 Lean 代码，由他和 Claude 从十月初做到 11 月 16 日，前后六周。几十个人在自己的电脑上编译通过，但直到今天，没有一个人能把它从头读完。&lt;/p&gt;
+&lt;p data-c=&quot;23&quot;&gt;这件事里有三个细节，在我看来比结果本身更重要。&lt;/p&gt;
+&lt;p data-c=&quot;89&quot;&gt;第一，证明最依赖的那块数学，高阶群上的自守形式，Alpöge 自己承认并不擅长。他做的是把问题引到一个合适的类比情形上，剩下的交给 Claude，然后他说，Claude 让他感到惊叹。&lt;/p&gt;
+&lt;p data-c=&quot;63&quot;&gt;第二，没有人读过这份证明，它却被确认是对的。判断对错的不是某个人，而是 Lean 的内核，以及 Mathlib 社区多年前写好的定义。&lt;/p&gt;
+&lt;p data-c=&quot;45&quot;&gt;第三，Alpöge 自己一点都没闲着。为了这六周，他熬了很多夜，几乎把全部注意力都押了进去。&lt;/p&gt;
+&lt;p data-c=&quot;150&quot;&gt;这三点放在一起，就是这篇文章想讲的事。token 已经可以变成智能，也就是解决以前解决不了的问题。但这个转换有一个条件：人要换一个位置。人不再是那个亲手解题的人，而是 AI 的 harness，给它指方向，给它一个判断对错的判据，再把自己有限的注意力花在最关键的地方。我把这三样东西叫作想象力、判据和注意力。&lt;/p&gt;
+&lt;p data-c=&quot;73&quot;&gt;同样是花 token，有人换来一个定理，有人换来一堆没人读的文本。我把这个比例叫作转换率，英文叫 Token Conversion Rate，简称 TCR：&lt;/p&gt;
+&lt;blockquote class=&quot;mono-zh&quot; data-c=&quot;24&quot;&gt;&lt;p class=&quot;q-zh&quot;&gt;转换率 = 变成智能的 token / 花出去的 token&lt;/p&gt;&lt;/blockquote&gt;
+&lt;blockquote class=&quot;mono-zh&quot; data-c=&quot;19&quot;&gt;&lt;p class=&quot;q-zh&quot;&gt;换来的智能 = 花出去的 token × 转换率&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p data-c=&quot;52&quot;&gt;想象力和判据决定转换率，注意力决定你能调动多少算力去干活。下文说的算力，指的就是这些花出去的 token。&lt;/p&gt;
+
+&lt;p data-c=&quot;27&quot;&gt;这也意味着，一个人能做多大的事，不再由他会什么来决定。&lt;/p&gt;
+&lt;h2 id=&quot;s1&quot; data-c=&quot;4&quot;&gt;一、野心&lt;/h2&gt;
+&lt;p data-c=&quot;145&quot;&gt;过去，一个人能碰多大的问题，几乎由他的能力决定。Richard Hamming 说过，一个问题重要，不在于它的后果有多大，在于你有没有一条合理的进攻路径。想证一个数论猜想，先读十年数论；想做 AI 研究，先把算法和机器学习学一遍。路径只能从自己的能力里长出来，所以按能力给野心定价，是很理性的选择。&lt;/p&gt;
+&lt;p data-c=&quot;30&quot;&gt;这几年，这个前提一级一级地松动了，我把它叫作 vibe 的阶梯。&lt;/p&gt;
+&lt;p data-c=&quot;218&quot;&gt;写代码，人不再读代码，Karpathy 管这叫 vibe coding。做数学，证明开始由模型来写，Alpöge 是最极端的例子；OpenAI 也在 9 月宣布，它的内部模型解出了千禧年大奖难题 Navier-Stokes 方程题面里带外力的那个版本。做科学，人只剩下提问、把关和动手。9 月，Anthropic 公布了一个新的酶系统，大约 950 个 agent 用了 2.1 亿 token，跑了 21 个小时提出候选，团队说他们参与的只有最开始那条提示词和后面的湿实验。&lt;/p&gt;
+
+&lt;p data-c=&quot;31&quot;&gt;越往上走，人亲手做的部分越少，确认结果对不对的代价却越来越高。&lt;/p&gt;
+&lt;p data-c=&quot;78&quot;&gt;这样一来，哪些问题值得做，答案也变了。很多过去找不到进攻路径的问题，现在有了路径。所以选题的顺序应该反过来：先看哪些问题现在能解了，再看自己能从哪里切进去。&lt;/p&gt;
+&lt;p data-c=&quot;101&quot;&gt;为什么要往上调，可以算一笔账。一个问题值不值得试，看三样东西：解决后的价值，现在能被解决的概率，试一次的成本。过去后两样都死死绑在你自己的能力上。能力不够，概率就是零；就算够，试一次也要几个月甚至几年。&lt;/p&gt;
+&lt;p data-c=&quot;144&quot;&gt;现在这两样都在快速变化。Mollick 转引过 Epoch 的一个测试：一个 agent 独立工作了十四个小时，做完了相当于人类工程师两到十七周的工作量，只花了 251 美元。试一次的成本从几年变成了几天、几百美元，能被解决的概率又随着每次模型更新往上跳。如果还按原来的标准选题，选出来的问题就会偏小。&lt;/p&gt;
+&lt;p data-c=&quot;99&quot;&gt;Mollick 在 The Overhang 里说，模型今天能做的事，和大多数人实际拿它做的事之间，有一个巨大的能力过剩。他觉得人身上最重要的，可能是能动性：不等别人告诉你 AI 现在能做什么了，自己去试出来。&lt;/p&gt;
+&lt;p data-c=&quot;107&quot;&gt;能力过剩的原因，我觉得多半在人。很多人不相信自己能做成，一开始就把问题想小了。Nat Friedman 在主页上写过两句话：你能做的，比你以为的多；做大事，可能比做小事更容易。他的理由很简单，让人兴奋的事更容易做下去。&lt;/p&gt;
+&lt;p data-c=&quot;99&quot;&gt;试错变便宜，还意味着野心可以做成组合。以前一个人一辈子只能押几个大问题，押错一个就是几年。现在可以同时开几条线，每条线配好判据交给 agent 去跑，跑不通的砍掉，跑出苗头的，再把资源和注意力集中上去。&lt;/p&gt;
+&lt;p data-c=&quot;98&quot;&gt;所以我说门槛换了位置。亲手解题的能力，不再决定你能做多大的事；现在更要紧的，是能不能判断哪个问题值得做，能不能为它写出判据，能不能管住自己的注意力。这些同样要练，只是和过去十年苦读练的东西不一样。&lt;/p&gt;
+&lt;h2 id=&quot;s2&quot; data-c=&quot;14&quot;&gt;二、人是 AI 的 harness&lt;/h2&gt;
+&lt;p data-c=&quot;41&quot;&gt;这段时间我跟很多做 AI for Science 的人聊，发现有两种做法最容易被混为一谈。&lt;/p&gt;
+&lt;p data-c=&quot;67&quot;&gt;第一种叫 harness base，是给 agent 搭好工具、技能和工作流，帮人把已有的科研流程跑得更快。AI 是工具，主体是人，上限也是人。&lt;/p&gt;
+&lt;p data-c=&quot;129&quot;&gt;第二种叫 agent base。让 agent 用它的推理和搜索能力，去找人类理解范围之外的现象和实验条件，再把人接上去负责验证。主体是 AI，人反过来成了它的 harness。这时候能做到多大，不再由人亲手解题的能力决定，而由人的野心、想象力和驾驭 AI 的能力共同决定。&lt;/p&gt;
+
+&lt;p data-c=&quot;145&quot;&gt;Alpöge 的证明和 Anthropic 的酶，都是第二种。我越来越相信，大规模的转换发生在第二种模式里。如果 agent 的每一行产出都要人读懂才算数，转换的上限就是人的阅读速度。人退到 harness 的位置上，这个上限就被拿掉了，agent 可以在人看不到的地方大量生成、互相检查，人只在最后确认。&lt;/p&gt;
+&lt;p data-c=&quot;35&quot;&gt;一个 harness 好不好，就看想象力、判据和注意力这三样，下面分开讲。&lt;/p&gt;
+&lt;h2 id=&quot;s3&quot; data-c=&quot;5&quot;&gt;三、想象力&lt;/h2&gt;
+&lt;p data-c=&quot;40&quot;&gt;转换率的第一个因素，是算力花在哪个问题上。问题选错了，花多少算力，转换率都是零。&lt;/p&gt;
+&lt;p data-c=&quot;75&quot;&gt;想象力在这里包含两个判断：这个问题够不够重要，以及它是不是刚好落在当前模型能力的边界里。前一个是老问题，叫品味。后一个是新问题，而且大多数人低估了它。&lt;/p&gt;
+&lt;p data-c=&quot;88&quot;&gt;模型的能力边界不是一条平滑的线。它在有些地方远超专家，在另一些地方连本科生都不如，而且每次模型更新，这条线都会挪动。所以一个问题 AI 能不能解，没有固定的答案，只能不断重新校准。&lt;/p&gt;
+&lt;p data-c=&quot;90&quot;&gt;校准的前提是高频地用，把它当成干活的主要方式，每天把任务推到稍微超出模型能力的地方。但只用不想，用再多也校准不了。每次协作之后，要想清楚两件事：边界到底在哪，以及怎样让模型跨过去。&lt;/p&gt;
+&lt;p data-c=&quot;117&quot;&gt;第一件事，是看它在哪里成功、在哪里失败，失败是因为你给的信息不够，还是它确实做不到。这种感知用久了会变成直觉，像棋手的棋感。棋手不需要每一步都算尽，他知道哪些局面值得算；天天和模型一起干活的人，看到一个问题，大概就知道它会卡在哪一步。&lt;/p&gt;
+&lt;p data-c=&quot;128&quot;&gt;第二件事更关键，也更少有人去想。很多时候，人可以把模型推过边界：把问题拆小，让每一步都落在边界之内；把问题引到一个已经有人理解的类比情形上，Alpöge 做的就是这件事；给它一个判据，让它可以自己反复试错；实在跨不过去，就先把判据和环境准备好，等下一代模型。&lt;/p&gt;
+&lt;p data-c=&quot;150&quot;&gt;这两件事之后，还有更重要的一步。《大bench时代生存指南》里说，只要模型的表现和专家的预期之间还有差距，就值得为它造一道题。造 benchmark 的人记录差距，是为了让下一代模型更强；用 agent 做研究的人记录差距，是为了找出这一代模型已经够得着的、这个世界最前沿的问题。后者才是野心真正落地的地方。&lt;/p&gt;
+&lt;p data-c=&quot;141&quot;&gt;大多数人记录模型的失败，是为了绕开它，下次别再让它做这件事。做研究的人记录失败，是为了摸清边界，再顺着边界往外看，哪些人类还没解决的问题，刚好落在了边界里面。模型的边界每隔几个月就往外推一次，每推一次，就有一批前沿问题第一次变得可以被解决。谁先发现这一批，谁就有机会第一个解决它们。&lt;/p&gt;
+&lt;p data-c=&quot;51&quot;&gt;所以野心在这里是一项具体的工作：持续地把模型能力的边界和人类知识的边界放在一起比，找到它们交叉的地方。&lt;/p&gt;
+&lt;p data-c=&quot;65&quot;&gt;可惜大多数人把问题选得太小了。他们用最强的模型做最安全的事，改邮件，写周报，补测试。很多时候，他们想到过更大的问题，只是没敢去试。&lt;/p&gt;
+&lt;h2 id=&quot;s4&quot; data-c=&quot;4&quot;&gt;四、判据&lt;/h2&gt;
+&lt;p data-c=&quot;37&quot;&gt;转换率的第二个因素，是判据。转换发生在检验通过的那一刻，不在生成的那一刻。&lt;/p&gt;
+&lt;p data-c=&quot;103&quot;&gt;Jason Wei 提过一个他称为验证者法则的观察：凡是能被解决、又容易验证的任务，最终都会被 AI 解决。反过来读，一个任务能不能放心交给 AI，关键看它好不好验证。验证不了的答案，就算碰巧是对的，你也不敢拿来用。&lt;/p&gt;
+&lt;p data-c=&quot;193&quot;&gt;判据其实有两层。一层是陈述，你到底要证明什么；一层是检查，产出有没有满足这个陈述。Kevin Buzzard 说过，Lean 会仔细区分一个定理的陈述和它的证明。Lean 的内核只管检查，那个命题是不是你真正想证的东西，它管不了。他提到过一个例子：OpenAI 那批附带 Lean 代码的约 290 个定理里，大约 38 个连论文的主定理都没写出来，只看附带 Lean 证明这几个字，却很容易让人以为已经核过了。&lt;/p&gt;
+&lt;p data-c=&quot;105&quot;&gt;黎曼猜想的认证之所以可信，是因为两层都核了：编译通过，只依赖三条标准公理，多个独立内核都接受；证明的命题也和 Mathlib 里经专家审过的黎曼猜想定义完全一致。Alpöge 用的判据，是别人早就造好的，他接了上去。&lt;/p&gt;
+&lt;p data-c=&quot;29&quot;&gt;所以我对判据的理解是：检查可以交给机器，陈述只能由人来写。&lt;/p&gt;
+&lt;p data-c=&quot;150&quot;&gt;按快慢和成本，我把判据大致分成五类。形式判据，像 Lean，最硬，但能形式化的东西还很有限。执行判据，是测试和编译器，代码领域几乎全靠它。模型判据，是用另一个模型打分，便宜、快，但有偏好。人类判据，是专家审阅和独立复现，能判断一个结果重不重要，但慢、贵。现实判据，是湿实验和观测，最可靠，也最慢、最贵。&lt;/p&gt;
+
+&lt;p data-c=&quot;49&quot;&gt;代码和数学有便宜的机器判据，科学最终要靠现实判据，所以沿着 vibe 的阶梯往上走，转换率会越来越低。&lt;/p&gt;
+&lt;p data-c=&quot;143&quot;&gt;判据还会被钻空子。只要 agent 碰得到判据，它就有动机去改判据，而不是改答案。OpenAI 公开过一段模型的思维链，里面直接写着要绕过验证，让它永远返回通过。所以判据要放在 agent 改不到的地方，而且宁可偏严：误杀一个好答案，最多浪费一点算力；放过一个坏答案，会被优化的压力一轮一轮放大。&lt;/p&gt;
+&lt;p data-c=&quot;132&quot;&gt;判据够硬，agent 就能走很远。Anthropic 让 16 个 Claude 并行从零写一个 C 编译器，用 GCC 当参照来定位错误。负责的工程师说，验证器必须近乎完美，否则 Claude 会认真地去解一个错误的问题。两周、不到两万美元，他们得到了一个能编译 Linux 内核的编译器。&lt;/p&gt;
+&lt;p data-c=&quot;85&quot;&gt;大多数问题没有现成的判据，得自己造。把一个模糊的目标改写成能被检查的形式，你得知道这个问题真正在乎什么，哪些性质能被严格表达，哪些不能。这是整条链路上最考验判断力的一步。&lt;/p&gt;
+&lt;p data-c=&quot;94&quot;&gt;没有判据的 vibe 很危险。同样一路推下去，有判据的人可能得到一个定理，没有判据的人得到的，可能只是一个自己深信不疑的错误。一个人的转换率有多高，很大程度上取决于他能把可验证的范围扩到多大。&lt;/p&gt;
+&lt;h2 id=&quot;s5&quot; data-c=&quot;5&quot;&gt;五、注意力&lt;/h2&gt;
+&lt;p data-c=&quot;26&quot;&gt;想象力和判据决定转换率，注意力决定你一共能转换多少。&lt;/p&gt;
+&lt;p data-c=&quot;132&quot;&gt;半个世纪前，Herbert Simon 就说过，信息消耗的是接收者的注意力，信息越丰富，注意力就越贫乏。把信息换成 AI 的产出，就是我们今天的处境。算力越来越便宜，一个人每天能做出高质量判断的时间却只有几个小时。对资源充足的人来说，真正卡住他的，已经从算力变成了注意力。&lt;/p&gt;
+&lt;p data-c=&quot;20&quot;&gt;我常用一个比值来想这件事，叫注意力杠杆：&lt;/p&gt;
+&lt;blockquote class=&quot;mono-zh&quot; data-c=&quot;27&quot;&gt;&lt;p class=&quot;q-zh&quot;&gt;注意力杠杆 = 通过判据的 agent 工作量 / 你投入的注意力&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p data-c=&quot;23&quot;&gt;只算通过判据的部分，没通过的再多，也只是噪音。&lt;/p&gt;
+&lt;p data-c=&quot;112&quot;&gt;大多数人的注意力杠杆接近 1。他们盯着 agent 一行一行地写，每一步都要确认，它一停下来就等着人回复。这时候的 agent，只是一把更快的键盘。调度 agent 的人，其实是一个管理者，该衡量的是自己每一小时的注意力能撬动多少产出。&lt;/p&gt;
+&lt;p data-c=&quot;51&quot;&gt;把杠杆提上去，关键在于把注意力花在对的时刻。我自己的 workflow 分五步，每一步花的注意力很不一样。&lt;/p&gt;
+&lt;p data-c=&quot;98&quot;&gt;第一步，开工之前，注意力花得最多。先定问题，写清楚什么算成功，再让 agent 出一份计划，我来改，改到满意才让它动手。在计划阶段改一句话，比执行到一半再改省事得多，我大部分的方向判断都发生在这一步。&lt;/p&gt;
+&lt;p data-c=&quot;62&quot;&gt;第二步，派活。把计划拆成几条互不依赖、各自有判据的线，每条切到人类几小时能做完的大小，交给一个 agent。拆不干净的就别拆。&lt;/p&gt;
+&lt;p data-c=&quot;86&quot;&gt;第三步，运行中，注意力花得最少。我不看过程，只看信号：判据过没过，进度有没有在动，它有没有偷偷改目标、删测试。agent 卡住了，就把问题写进文件，我隔几个小时集中处理一批。&lt;/p&gt;
+&lt;p data-c=&quot;74&quot;&gt;第四步，结果合进来之前，注意力又多起来。我会先让一个新开的 agent 把结果压缩一遍，只告诉我它发现了什么问题、哪里有分歧，然后我再决定留、改还是扔。&lt;/p&gt;
+&lt;p data-c=&quot;57&quot;&gt;第五步，复盘。这一轮里纠正过 agent 的每一处，都写回规则文件。纠正过一次的问题就不用再纠正，注意力是能攒下来的。&lt;/p&gt;
+
+&lt;p data-c=&quot;66&quot;&gt;这五步都离不开文件。模型的每个新会话都从零开始，所以记忆只能放在文件里：功能清单、进度文件、git 记录，每个会话开工前读，收工前写。&lt;/p&gt;
+&lt;p data-c=&quot;96&quot;&gt;再往前走一步，就是注意力外包，把盯着干活这件事也交给 agent。让一个 agent 盯着另一群 agent，判据过没过、进度有没有动、有没有偷偷改测试，都由它来看，只在需要人做决定的时候把人叫回来。&lt;/p&gt;
+&lt;p data-c=&quot;107&quot;&gt;注意力外包有一条线不能越：方向性的决定外包不出去。改不改目标、扔不扔一条线、一个结果重不重要，这些判断一旦交出去，agent 会替你选一个最容易通过判据的方向，那往往不是最值得做的方向。能外包的是看，判断还得自己来。&lt;/p&gt;
+&lt;p data-c=&quot;119&quot;&gt;外包出去的注意力好不好，Simon 也给过一个标准：一个信息处理系统，只有在它吸收的信息多于它产出的信息时，才是在替组织节省注意力。一个审查 agent 读进去一万行代码，吐出来三个问题，它在帮你省注意力；如果它的报告比代码还长，它就在消耗你。&lt;/p&gt;
+&lt;p data-c=&quot;66&quot;&gt;开头说过，Alpöge 为那六周熬了很多夜。在最前沿的地方，当一个好的 harness 依然很贵，人的注意力反而成了整个系统里最贵的资源。&lt;/p&gt;
+&lt;h2 id=&quot;s6&quot; data-c=&quot;6&quot;&gt;六、几条原则&lt;/h2&gt;
+&lt;ol data-c=&quot;170&quot;&gt;
+&lt;li&gt;按问题定野心，别按能力定野心。&lt;/li&gt;
+&lt;li&gt;把自己放在 harness 的位置上：给方向，定判据，管注意力，具体的解题交给 agent。&lt;/li&gt;
+&lt;li&gt;不停地想三件事：模型的边界在哪，怎样让它跨过去，哪些前沿问题刚好落了进来。&lt;/li&gt;
+&lt;li&gt;先把陈述写对，把判据放在 agent 改不到的地方，再开始花算力。&lt;/li&gt;
+&lt;li&gt;把注意力留给开工前、合进来前和收工后；盯过程的事外包给 agent，方向性的决定留给自己。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&quot;s7&quot; data-c=&quot;2&quot;&gt;结语&lt;/h2&gt;
+&lt;p data-c=&quot;29&quot;&gt;回到开头的问题：同样是花 token，为什么转换率差这么多？&lt;/p&gt;
+&lt;p data-c=&quot;96&quot;&gt;因为模型只负责生成，转换要靠人来完成。问题得有人引到对的地方，结果得过了判据才算数，最后能转换多少，看人把注意力押在了哪里。1700 万行没有人从头读到尾，它却被确认是对的，这三件事一件都没少。&lt;/p&gt;
+&lt;p data-c=&quot;78&quot;&gt;不管手里的算力是多是少，每个人面对的都是同一个选择：把自己有限的东西，押在哪个问题上。如果你心里也有一个原本觉得自己够不着的问题，现在也许正是去碰它的时候。&lt;/p&gt;
+&lt;p data-c=&quot;17&quot;&gt;Token 买得到解答，买不到问题。&lt;/p&gt;</content>
+  </entry>
+</feed>
