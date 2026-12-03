@@ -24,9 +24,25 @@ CJK_PER_MIN = 450
 WORDS_PER_MIN = 220
 LANG_LABELS = {"zh": "中文", "en": "English"}
 SUB_TEXT = {
-    "zh": '有新文章时想收到通知，可以用 RSS 阅读器订阅 <a href="../feed.xml">feed.xml</a>。',
-    "en": 'To hear about new posts, subscribe to <a href="../feed.xml">feed.xml</a> in an RSS reader. Posts go out in Chinese; each has an English version.',
+    "zh": ("有新文章时，发到你的邮箱。", "你的邮箱", "订阅",
+           '也可以用 RSS 阅读器订阅 <a href="{base}feed.xml">feed.xml</a>。邮件由 <a href="https://follow.it" target="_blank" rel="noopener">follow.it</a> 发送，随时可以退订。'),
+    "en": ("Get new posts by email.", "your email", "Subscribe",
+           'Or subscribe to <a href="{base}feed.xml">feed.xml</a> in an RSS reader. Posts go out in Chinese; each has an English version. Emails are sent by <a href="https://follow.it" target="_blank" rel="noopener">follow.it</a>; unsubscribe any time.'),
 }
+
+
+def subscribe_block(cfg, lang, base):
+    lead, placeholder, button, note = SUB_TEXT.get(lang, SUB_TEXT["zh"])
+    action = html.escape(cfg["follow_it_action"])
+    return f"""<section class="sub" aria-label="订阅" lang="{lang}">
+  <p class="sub-cmd"><span aria-hidden="true">$ </span>subscribe</p>
+  <p>{lead}</p>
+  <form class="sub-form" action="{action}" method="post" target="_blank">
+    <input type="email" name="email" required placeholder="{placeholder}" aria-label="{placeholder}" spellcheck="false" autocomplete="email">
+    <button type="submit">{button}</button>
+  </form>
+  <p class="sub-note">{note.format(base=base)}</p>
+</section>"""
 
 
 def load_config():
@@ -350,10 +366,7 @@ def render_post(cfg, post):
 <article class="ar-main article" lang="{html.escape(post['lang'])}" data-chars="{post['chars']}">
 {post['content']}
 </article>
-<section class="sub" aria-label="订阅">
-  <p class="sub-cmd"><span aria-hidden="true">$ </span>subscribe</p>
-  <p>{SUB_TEXT.get(post['lang'], SUB_TEXT['zh'])}</p>
-</section>
+{subscribe_block(cfg, post['lang'], '../')}
 <footer class="ar-end"><span class="eof" aria-hidden="true">EOF</span><a href="../blog.html"><span aria-hidden="true">$ </span>cd ../blog</a></footer>
 </div>"""
     tail = f"""
@@ -383,6 +396,7 @@ def render_blog_index(cfg, posts):
     <div class="post-list">
 {rows}
     </div>
+{subscribe_block(cfg, 'zh', '')}
   </div>
 </section>"""
     return page(cfg, title="博客", body=body, active="blog", base="", canonical="blog.html")

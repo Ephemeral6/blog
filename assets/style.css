@@ -551,6 +551,25 @@ time, .fm, .post-meta, .ls-meta, .ctx { font-variant-numeric: tabular-nums; }
 .sub p { margin: 0; }
 .sub-cmd { font-family: var(--font-mono); font-size: 13px; color: var(--green); margin-bottom: 6px !important; }
 .sub a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.sub-form { display: flex; gap: 8px; margin: 10px 0 8px; }
+.sub-form input {
+  flex: 1; min-width: 0;
+  padding: 7px 10px;
+  font: 14px var(--font-mono);
+  color: var(--ink); background: var(--bg);
+  border: 1px solid var(--green-line); border-radius: 0;
+}
+.sub-form input::placeholder { color: var(--ink-3); }
+.sub-form input:focus { outline: 2px solid var(--green); outline-offset: -1px; }
+.sub-form button {
+  padding: 7px 16px;
+  font: 14px var(--font-mono);
+  color: var(--bg); background: var(--green);
+  border: 1px solid var(--green); border-radius: 0; cursor: pointer;
+}
+.sub-form button:hover { opacity: 0.88; }
+.sub-note { font-size: 13px; color: var(--ink-3); }
+.term .sub { margin-top: 32px; }
 .ar-end a { color: var(--green); }
 .ar-end a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
