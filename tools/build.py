@@ -22,6 +22,7 @@ FIGURE_RE = re.compile(r"<figure\b.*?</figure>", re.S)
 IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
 CJK_PER_MIN = 450
 WORDS_PER_MIN = 220
+LANG_LABELS = {"zh": "中文", "en": "English"}
 
 
 def load_config():
@@ -64,6 +65,7 @@ def parse_post(path):
         raise SystemExit(f"{path.name}: missing title")
     meta["title"] = title
     meta["draft"] = meta.get("draft", "false").lower() == "true"
+    meta["listed"] = meta.get("list", "true").lower() != "false"
     meta["slug"] = meta.get("slug") or path.stem
     meta["lang"] = meta.get("lang") or "zh"
     meta["date"] = datetime.date.fromisoformat(meta["date"])
@@ -289,6 +291,11 @@ def page(cfg, *, title, body, active, base, description=None, noindex=False, can
 """
 
 
+def langs(post):
+    extra = f" · {post['translation_lang']}" if post.get("translation") else ""
+    return html.escape(post["lang"] + extra)
+
+
 def status_tag(post):
     if post["draft"]:
         return '<span class="st st-draft">draft</span>'
@@ -310,20 +317,25 @@ def render_post(cfg, post):
     slug = post["slug"]
     src_row = "" if post["draft"] else f'<div><dt>src</dt><dd><a href="{slug}.md">{slug}.md</a></dd></div>'
     head_extra = "" if post["draft"] else f'\n<link rel="alternate" type="text/markdown" href="{slug}.md" title="Markdown 原文">'
-    lang_dd = html.escape(post["lang"])
+    switch = ""
     if post.get("translation"):
         t, tl = html.escape(post["translation"]), html.escape(post["translation_lang"])
-        lang_dd += f' · <a href="{t}.html" hreflang="{tl}">{tl}</a>'
         head_extra += f'\n<link rel="alternate" hreflang="{tl}" href="{t}.html">'
+        opts = sorted([(post["lang"], None), (post["translation_lang"], t)], key=lambda o: o[0] != "zh")
+        links = "".join(
+            f'<span class="lsw-on" aria-current="page" lang="{html.escape(code)}">{LANG_LABELS.get(code, code)}</span>' if href is None
+            else f'<a href="{href}.html" hreflang="{html.escape(code)}" lang="{html.escape(code)}">{LANG_LABELS.get(code, code)}</a>'
+            for code, href in opts)
+        switch = f'\n  <nav class="lsw" aria-label="语言 / Language">{links}</nav>'
     body = f"""<div class="ar-page">
 <header class="ar-head" id="main" tabindex="-1">
   <nav class="ar-crumb" aria-label="路径"><a href="../index.html">~</a><span aria-hidden="true">/</span><a href="../blog.html">blog</a><span aria-hidden="true">/</span><span class="crumb-file">{html.escape(slug)}.md</span></nav>
-  <h1>{inline(post['title'])}</h1>
+  <h1>{inline(post['title'])}</h1>{switch}
   <dl class="fm">
     <div><dt>date</dt><dd><time datetime="{post['date'].isoformat()}">{post['date'].isoformat()}</time></dd></div>
     <div><dt>chars</dt><dd>{fmt(post['chars'])} 字符</dd></div>
     <div><dt>read</dt><dd>约 {post['minutes']} 分钟</dd></div>
-    <div><dt>lang</dt><dd>{lang_dd}</dd></div>
+    <div><dt>lang</dt><dd>{html.escape(post['lang'])}</dd></div>
     <div><dt>status</dt><dd>{status_tag(post)}</dd></div>
     {src_row}
   </dl>
@@ -344,7 +356,7 @@ def render_post(cfg, post):
 def render_blog_index(cfg, posts):
     if posts:
         rows = "\n".join(f"""      <article class="post-row">
-        <div class="post-meta"><time datetime="{p['date'].isoformat()}">{p['date'].isoformat()}</time><span>{fmt(p['chars'])} 字符</span><span>约 {p['minutes']} 分钟</span><span>{html.escape(p['lang'])}</span>{status_tag(p)}</div>
+        <div class="post-meta"><time datetime="{p['date'].isoformat()}">{p['date'].isoformat()}</time><span>{fmt(p['chars'])} 字符</span><span>约 {p['minutes']} 分钟</span><span>{langs(p)}</span>{status_tag(p)}</div>
         <h2 class="post-title"><a href="blog/{p['slug']}.html">{inline(p['title'])}</a></h2>
       </article>""" for p in posts)
     else:
@@ -371,7 +383,7 @@ def render_home(cfg, posts):
     if posts:
         items = "\n".join(
             f'      <li class="ls-row"><span class="ls-meta"><time datetime="{p["date"].isoformat()}">{p["date"].isoformat()}</time>'
-            f'<span>{fmt(p["chars"])} 字符</span><span>{html.escape(p["lang"])}</span>{status_tag(p)}</span>'
+            f'<span>{fmt(p["chars"])} 字符</span><span>{langs(p)}</span>{status_tag(p)}</span>'
             f'<a class="ls-title" href="blog/{p["slug"]}.html">{token_title(p["title"])}</a></li>'
             for p in posts[:5])
         latest = (f'<p class="total">total {len(posts)}</p>\n    <ul class="ls">\n{items}\n    </ul>\n'
@@ -496,8 +508,9 @@ def main():
     for post in published:
         source = post["source"].read_text(encoding="utf-8").replace("\r\n", "\n")
         write(BLOG_DIR / f"{post['slug']}.md", re.sub(r"^(!\[[^\]]*\]\()(?![a-z]+:|/)", r"\1../", source, flags=re.M))
-    write(ROOT / "blog.html", render_blog_index(cfg, posts))
-    write(ROOT / "index.html", render_home(cfg, posts))
+    listed = [p for p in posts if p["listed"]]
+    write(ROOT / "blog.html", render_blog_index(cfg, listed))
+    write(ROOT / "index.html", render_home(cfg, listed))
     write(ROOT / "posts.json", render_posts_json(cfg, published))
     write(ROOT / "llms.txt", render_llms(cfg, published))
     write(ROOT / "feed.xml", render_feed(cfg, published))

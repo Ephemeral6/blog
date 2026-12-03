@@ -384,6 +384,17 @@ time, .fm, .post-meta, .ls-meta, .ctx { font-variant-numeric: tabular-nums; }
 .fm dt::after { content: "]"; }
 .fm dd { margin: 0; color: var(--ink); }
 .fm a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.lsw {
+  display: inline-flex;
+  margin: 16px 0 0;
+  font-family: var(--font-mono); font-size: 13px;
+  border: 1px solid var(--green-line);
+}
+.lsw > * { padding: 4px 12px; line-height: 1.4; }
+.lsw a { color: var(--green); }
+.lsw a:hover { background: var(--green-tint); }
+.lsw-on { color: var(--bg); background: var(--green); }
+.lsw + .fm { margin-top: 12px; }
 .draft-notice {
   margin: 14px 0 0;
   padding: 8px 12px;
